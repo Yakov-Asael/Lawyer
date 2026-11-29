@@ -4,6 +4,7 @@ import { expect, test } from "./fixtures";
 
 const SECTION = "#visit";
 const QUERY = "הרברט סמואל 27 חדרה";
+const PROFILE = "https://maps.app.goo.gl/VQtmRzMVJzBpaeCg8"; // verified Google Business Profile
 
 test("address, floor and hours from content; times are isolated LTR runs", async ({ page }) => {
   await page.goto("/");
@@ -15,15 +16,14 @@ test("address, floor and hours from content; times are isolated LTR runs", async
   await expect(hours.locator(".num")).toHaveText(["8:00", "18:00"]);
 });
 
-test("Waze and Maps open the office address in a new tab", async ({ page }) => {
+test("Waze opens the address, Maps opens the Google Business Profile, both in a new tab", async ({ page }) => {
   await page.goto("/");
   const waze = page.locator(SECTION).getByRole("link", { name: "ניווט למשרד ב-Waze" });
   const maps = page.locator(SECTION).getByRole("link", { name: "המשרד ב-Google Maps" });
   const wazeUrl = new URL((await waze.getAttribute("href"))!);
-  const mapsUrl = new URL((await maps.getAttribute("href"))!);
   expect(wazeUrl.host).toBe("waze.com");
   expect(wazeUrl.searchParams.get("q")).toBe(QUERY);
-  expect(mapsUrl.searchParams.get("query")).toBe(QUERY);
+  await expect(maps).toHaveAttribute("href", PROFILE);
   for (const link of [waze, maps]) {
     await expect(link).toHaveAttribute("target", "_blank");
     await expect(link).toHaveAttribute("rel", /noopener/);
@@ -40,7 +40,7 @@ test("static map: one labelled link to Google Maps, pin tip on the centre, nothi
   await page.goto("/");
   const map = page.locator(`${SECTION} [data-map]`);
   await expect(map).toHaveAttribute("aria-label", "מפת המיקום של המשרד, פתיחה ב-Google Maps");
-  expect(new URL((await map.getAttribute("href"))!).searchParams.get("query")).toBe(QUERY);
+  await expect(map).toHaveAttribute("href", PROFILE);
   await map.scrollIntoViewIfNeeded();
   await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running"));
   const g = await map.evaluate((el) => {

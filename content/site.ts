@@ -28,6 +28,8 @@ export const office = {
   // Yossi (2026-10-05): no elevator and no real wheelchair access; not mentioned here at his request. The
   // accessibility statement still has to describe it (service-accessibility regulations).
   accessAndParking: "קומה 1. יש חניה בקרבת המשרד, ליד פוליצר.",
+  // Created and verified on 2026-11-28; public in Maps from 2026-11-29.
+  googleProfile: { url: "https://maps.app.goo.gl/VQtmRzMVJzBpaeCg8" },
   // Source: content/source/yossi-2026-10-04.md. Prices are never shown (owner decision).
 } satisfies z.input<typeof Site>["office"];
 

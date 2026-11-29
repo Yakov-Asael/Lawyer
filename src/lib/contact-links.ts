@@ -8,6 +8,7 @@ import type { Office, WhatsappCopy } from "@content/schema";
 type WaOffice = Pick<Office, "whatsappE164">;
 type TelOffice = Pick<Office, "phoneE164">;
 type PlaceOffice = Pick<Office, "address" | "city">;
+type MapsOffice = PlaceOffice & Pick<Office, "googleProfile">;
 
 /** The pre-filled WhatsApp text, with the practice-area topic when one is given. */
 export function whatsappMessage(copy: WhatsappCopy, topic?: string): string {
@@ -44,7 +45,7 @@ export function wazeLink(office: PlaceOffice): string {
   return `https://waze.com/ul?q=${placeQuery(office)}&navigate=yes`;
 }
 
-/** Google Maps search for the office address (no API key). */
-export function mapsLink(office: PlaceOffice): string {
-  return `https://www.google.com/maps/search/?api=1&query=${placeQuery(office)}`;
+/** The office's Google Business Profile when it exists, else a Google Maps search for the address (no API key). */
+export function mapsLink(office: MapsOffice): string {
+  return office.googleProfile?.url ?? `https://www.google.com/maps/search/?api=1&query=${placeQuery(office)}`;
 }

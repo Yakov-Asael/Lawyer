@@ -5,7 +5,7 @@ import type { Office } from "@content/data";
  * Name, address and phone come straight from `office`, so they always match the visible NAP and the
  * Google Business Profile. No AggregateRating: the reviews are self-curated (Google disallows self-serving markup).
  * Hours come from the structured `office.openingHours`, never parsed from the visible sentence.
- * Geo, hasMap and sameAs wait for the Google Business Profile pin and URL (docs/google-business-profile.md).
+ * hasMap and sameAs point to the verified Google Business Profile; geo is added once the pin's coordinates are known.
  */
 export function officeJsonLd(office: Office, opts: { url: string; image: string; description: string }) {
   const id = (fragment: string) => `${opts.url}#${fragment}`;
@@ -33,6 +33,8 @@ export function officeJsonLd(office: Office, opts: { url: string; image: string;
         closes: office.openingHours.closes,
       },
     }),
+    ...(office.googleProfile && { hasMap: office.googleProfile.url, sameAs: [office.googleProfile.url] }),
+    ...(office.googleProfile?.geo && { geo: { "@type": "GeoCoordinates", ...office.googleProfile.geo } }),
     areaServed: { "@type": "City", name: office.city },
     knowsLanguage: "he",
     founder: {

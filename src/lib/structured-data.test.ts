@@ -34,6 +34,17 @@ describe("officeJsonLd", () => {
     );
   });
 
+  it("points hasMap and sameAs at the Google Business Profile, and adds geo only when known", () => {
+    const profile = site.office.googleProfile!;
+    expect(data).toMatchObject({ hasMap: profile.url, sameAs: [profile.url] });
+    const withGeo = officeJsonLd(
+      { ...site.office, googleProfile: { ...profile, geo: { latitude: 32.43, longitude: 34.91 } } },
+      { url: "https://e.co.il/", image: "", description: "" },
+    );
+    expect(withGeo.geo).toEqual({ "@type": "GeoCoordinates", latitude: 32.43, longitude: 34.91 });
+    if (!profile.geo) expect(data).not.toHaveProperty("geo");
+  });
+
   it("links Yossi as founder and never claims a rating", () => {
     expect(data.founder["@type"]).toBe("Person");
     expect(data.founder.worksFor["@id"]).toBe(data["@id"]);
