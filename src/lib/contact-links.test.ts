@@ -71,7 +71,7 @@ describe("wazeLink / mapsLink", () => {
     expect(url.searchParams.get("query")).toBe("הרברט סמואל 27 חדרה");
   });
   it("goes to the Google Business Profile once it exists", () => {
-    const url = "https://maps.app.goo.gl/VQtmRzMVJzBpaeCg8";
+    const url = "https://www.google.com/maps?cid=71043822763988994";
     expect(mapsLink({ ...office, googleProfile: { url } })).toBe(url);
   });
   it("matches the links approved in the prototype", () => {

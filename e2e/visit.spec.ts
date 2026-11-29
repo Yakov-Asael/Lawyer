@@ -4,7 +4,7 @@ import { expect, test } from "./fixtures";
 
 const SECTION = "#visit";
 const QUERY = "הרברט סמואל 27 חדרה";
-const PROFILE = "https://maps.app.goo.gl/VQtmRzMVJzBpaeCg8"; // verified Google Business Profile
+const PROFILE = "https://www.google.com/maps?cid=71043822763988994"; // verified Google Business Profile (cid)
 
 test("address, floor and hours from content; times are isolated LTR runs", async ({ page }) => {
   await page.goto("/");
