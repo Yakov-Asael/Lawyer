@@ -28,6 +28,12 @@ export const office = {
   // Yossi (2026-10-05): no elevator and no real wheelchair access; not mentioned here at his request. The
   // accessibility statement still has to describe it (service-accessibility regulations).
   accessAndParking: "קומה 1. יש חניה בקרבת המשרד, ליד פוליצר.",
+  // Created and verified on 2026-11-28; public in Maps from 2026-11-29. The cid is the profile's own id (decoded
+  // from its g.page review link, matches the Maps listing); geo is Google's point for the address, the same building.
+  googleProfile: {
+    url: "https://www.google.com/maps?cid=71043822763988994",
+    geo: { latitude: 32.4380678, longitude: 34.9140532 },
+  },
   // Source: content/source/yossi-2026-10-04.md. Prices are never shown (owner decision).
 } satisfies z.input<typeof Site>["office"];
 

@@ -49,6 +49,16 @@ export const Office = z.object({
   openingHours: OpeningHours.optional(),
   accessAndParking: copy.optional(),
   education: copy.optional(),
+  /**
+   * The verified Google Business Profile (docs/google-business-profile.md). Its share link is where every
+   * "Google Maps" button goes and feeds JSON-LD hasMap/sameAs; geo is the profile's pin, added once known.
+   */
+  googleProfile: z
+    .object({
+      url: z.url({ protocol: /^https$/, hostname: /^(maps\.app\.goo\.gl|www\.google\.com)$/ }),
+      geo: z.object({ latitude: z.number().min(29).max(34), longitude: z.number().min(34).max(36) }).optional(),
+    })
+    .optional(),
 });
 
 export const PracticeAreaId = z.enum(PRACTICE_AREA_IDS);

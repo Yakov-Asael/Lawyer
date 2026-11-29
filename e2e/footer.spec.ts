@@ -37,7 +37,7 @@ test("icon links: labelled, at least 44px, correct targets", async ({ page }) =>
   expect(data[0]!.href).toMatch(/^https:\/\/wa\.me\/972522521127\?text=/);
   expect(data[1]!.href).toBe("tel:+972522521127");
   expect(data[2]!.href).toMatch(/^https:\/\/waze\.com\/ul\?/);
-  expect(data[3]!.href).toMatch(/^https:\/\/www\.google\.com\/maps\/search\//);
+  expect(data[3]!.href).toBe("https://www.google.com/maps?cid=71043822763988994");
   for (const d of data) {
     expect(d.w).toBeGreaterThanOrEqual(44);
     expect(d.h).toBeGreaterThanOrEqual(44);
