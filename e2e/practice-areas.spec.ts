@@ -5,11 +5,11 @@ import { expect, test } from "./fixtures";
 
 const FILES = "#areas article[data-file]";
 const AREAS = [
-  { tab: "דיני משפחה וירושה", topic: "דיני משפחה וירושה", cta: "שאלה בנושא משפחה" },
-  { tab: "מקרקעין ונדל״ן", topic: "מקרקעין ונדל״ן", cta: "שאלה בנושא נדל״ן" },
-  { tab: "נזיקין וביטוח", topic: "נזיקין וביטוח", cta: "שאלה בנושא ביטוח" },
-  { tab: "משפט אזרחי ומסחרי", topic: "משפט אזרחי ומסחרי", cta: "שאלה בנושא עסקי" },
-  { tab: "נוטריון", topic: "שירותי נוטריון", cta: "תיאום אישור נוטריוני" },
+  { tab: "דיני משפחה וירושה", topic: "דיני משפחה וירושה", cta: "צרו קשר עם משרדנו בוואטסאפ" },
+  { tab: "מקרקעין ונדל״ן", topic: "מקרקעין ונדל״ן", cta: "צרו קשר עם משרדנו בוואטסאפ" },
+  { tab: "נזיקין וביטוח", topic: "נזיקין וביטוח", cta: "צרו קשר עם משרדנו בוואטסאפ" },
+  { tab: "משפט אזרחי ומסחרי", topic: "משפט אזרחי ומסחרי", cta: "צרו קשר עם משרדנו בוואטסאפ" },
+  { tab: "נוטריון", topic: "שירותי נוטריון", cta: "צרו קשר עם משרדנו בוואטסאפ" },
 ];
 
 /** Scroll so file `index` (in flow order) has just reached the stick line at 128px. */
@@ -49,11 +49,12 @@ test("five files in order, each an article with an h3 and a content-driven servi
     "צוואות, ירושות ועיזבונות",
     "צווי ירושה",
     "צווי הורות פסיקתיים",
-    "העברות במתנה",
-    "ייפוי כוח מתמשך",
+    "הסכמי ממון",
+    "ידועים בציבור",
   ]);
-  // Approved 2026-11-24: the enduring power of attorney is not a notary service.
-  await expect(files.last().locator("ul > li")).toHaveText(["אימות חתימה", "העתק נאמן למקור", "תרגום נוטריוני", "ייפוי כוח נוטריוני"]);
+  // Yossi, 2026-11-29: wills and prenups added, the true copy removed; the enduring power of attorney is named in
+  // the hero only.
+  await expect(files.last().locator("ul > li")).toHaveText(["אימות חתימה", "תרגום נוטריוני", "ייפוי כוח נוטריוני", "צוואות", "הסכמי ממון"]);
 });
 
 test("each CTA opens WhatsApp with its own topic", async ({ page }) => {

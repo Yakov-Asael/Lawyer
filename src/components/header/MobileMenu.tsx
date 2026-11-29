@@ -7,7 +7,7 @@ import { WhatsAppIcon } from "@/components/icons";
 import { useMotion } from "@/components/motion";
 import { Ruled } from "@/components/shared";
 import { ButtonLink } from "@/components/ui/button";
-import { telLink, waLink } from "@/lib/contact";
+import { telLink, waLink, waName } from "@/lib/contact";
 import { menuLinks } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 import { Brand } from "./Brand";
@@ -136,7 +136,7 @@ export function MobileMenu({ hasReviews }: { hasReviews: boolean }) {
           "group-data-[open]:translate-y-0 group-data-[open]:opacity-100",
         )}
       >
-        <ButtonLink href={waLink()} variant="brass" className="w-full">
+        <ButtonLink href={waLink()} variant="brass" className="w-full" aria-label={waName(site.ui.whatsappCta)}>
           <WhatsAppIcon />
           <span>{site.ui.whatsappCta}</span>
         </ButtonLink>

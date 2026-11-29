@@ -1,7 +1,7 @@
 import { site, type PracticeArea } from "@content/data";
 import { SectionHeading } from "@/components/shared";
 import { ButtonLink } from "@/components/ui/button";
-import { waLink } from "@/lib/contact";
+import { waLink, waName } from "@/lib/contact";
 import { cn } from "@/lib/utils";
 import { FileStack } from "./FileStack";
 
@@ -53,7 +53,12 @@ function CourtFile({ area, index }: { area: PracticeArea; index: number }) {
             {area.headline}
           </h3>
           <p className={cn("mt-3.5 max-w-[28em] type-lead", tone.lead)}>{area.lead}</p>
-          <ButtonLink href={waLink(area.whatsappTopic)} variant={tone.cta} className="mt-[26px]">
+          <ButtonLink
+            href={waLink(area.whatsappTopic)}
+            variant={tone.cta}
+            className="mt-[26px]"
+            aria-label={waName(area.ctaLabel)}
+          >
             {area.ctaLabel}
           </ButtonLink>
         </div>
@@ -90,11 +95,8 @@ export function PracticeAreas() {
     >
       <SectionHeading
         id="areas-title"
-        eyebrow={areas.eyebrow}
-        lines={[areas.line1, areas.line2]}
+        lines={[areas.heading]}
         size="areas"
-        intro={areas.intro}
-        introClassName="max-w-[34em]"
         className="mb-[clamp(40px,6vw,70px)]"
       />
       <FileStack className="grid gap-[clamp(24px,4vh,40px)]">

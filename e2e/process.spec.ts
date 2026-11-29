@@ -25,7 +25,7 @@ test("an ordered list of three steps from content", async ({ page }) => {
   await page.goto("/");
   const steps = page.locator(`${SECTION} ol > li`);
   await expect(steps).toHaveCount(3);
-  await expect(steps.locator("h3")).toHaveText(["שולחים הודעה או מתקשרים", "נפגשים במשרד", "ליווי עד סוף הטיפול"]);
+  await expect(steps.locator("h3")).toHaveText(["יצירת קשר עם משרדנו", "נפגשים במשרד", "ליווי עד סוף הטיפול"]);
   await expect(steps.locator("[data-step-number]")).toHaveText(["1", "2", "3"]);
 });
 

@@ -4,7 +4,7 @@ import { WazeIcon, WhatsAppIcon } from "@/components/icons";
 import { Reveal } from "@/components/motion";
 import { NumText, SectionHeading } from "@/components/shared";
 import { ButtonLink } from "@/components/ui/button";
-import { mapsLink, waLink, wazeLink } from "@/lib/contact";
+import { mapsLink, waLink, waName, wazeLink } from "@/lib/contact";
 
 /**
  * Visit (spec 11): where, when, parking and access, and one-tap navigation.
@@ -33,7 +33,7 @@ export function Visit() {
             </Reveal>
           )}
           <Reveal delay={180} className="mt-7">
-            <ButtonLink href={waLink()} variant="ink">
+            <ButtonLink href={waLink()} variant="ink" aria-label={waName(visit.whatsappCta)}>
               <WhatsAppIcon />
               <span>{visit.whatsappCta}</span>
             </ButtonLink>

@@ -5,7 +5,6 @@ import { expect, test } from "./fixtures";
 
 const QUESTIONS = [
   "איך קובעים פגישה?",
-  "כמה עולה פגישת הייעוץ הראשונה?",
   "מה כדאי להביא לפגישה?",
   "האם מה שאני מספר בפגישה נשאר חסוי?",
   "אפשר לקבל אישור נוטריוני בלי תיק במשרד?",
@@ -23,7 +22,7 @@ async function axExpanded(page: Page, question: string) {
 
 test("questions from content (previews show unanswered ones too)", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("#faq-title")).toHaveText("לפני שפונים.");
+  await expect(page.locator("#faq-title")).toHaveText("שאלות נפוצות.");
   await expect(page.locator("#faq summary")).toHaveText(QUESTIONS);
 });
 
@@ -100,7 +99,8 @@ test("screenshots", async ({ page }, info) => {
 test("answers from Yossi; never a price (owner decision)", async ({ page }) => {
   await page.goto("/");
   const faq = page.locator("#faq");
-  await expect(faq).toContainText("את עלות הפגישה הראשונה אפשר לברר מראש");
+  await expect(faq).toContainText("לעוד מידע, צרו קשר עם משרדנו.");
+  await expect(faq).not.toContainText("כמה עולה"); // removed at Yossi's request, 2026-11-29
   await expect(faq).toContainText("כן. המשרד מלווה לקוחות גם מחוץ לחדרה.");
   await expect(faq).not.toContainText(/₪|ש״ח|שקל/);
 });

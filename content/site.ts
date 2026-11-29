@@ -47,7 +47,9 @@ export const siteContent = {
 
   ui: {
     skipLink: "דלג לתוכן",
-    whatsappCta: "שלחו הודעה בוואטסאפ",
+    whatsappCta: "צרו קשר",
+    /** Appended to a WhatsApp button's visible text for its accessible name, so it says where the tap goes. */
+    whatsappSuffix: "בוואטסאפ",
     callLabel: "חיוג ל-{phone}",
     wazeLabel: "ניווט למשרד ב-Waze",
     mapsLabel: "המשרד ב-Google Maps",
@@ -85,8 +87,9 @@ export const siteContent = {
     kicker: `${office.title} ב${office.city}`,
     line1: "ליווי משפטי אישי.",
     line2: `${office.yearsOfPractice} שנות ניסיון.`,
-    sub: "משפחה וירושה, מקרקעין ונדל״ן, נזיקין וביטוח, משפט אזרחי ומסחרי ושירותי נוטריון. את התיק שלכם מלווה עו״ד שוקרון כהן בעצמו, מהשיחה הראשונה ועד סוף הטיפול.",
-    subEmphasis: "את התיק שלכם מלווה עו״ד שוקרון כהן בעצמו",
+    // Yossi, 2026-11-29: the areas as a list, "מקרקעין" dropped, and one line about the personal approach.
+    areas: ["משפחה וירושה", "נדל״ן", "נזיקין וביטוח", "משפט אזרחי ומסחרי", "ייפוי כוח מתמשך ושירותי נוטריון"],
+    promise: "ליווי אישי ומקצועי מהשיחה הראשונה.",
     portraitAlt: office.name,
   },
 
@@ -105,10 +108,7 @@ export const siteContent = {
   },
 
   areas: {
-    eyebrow: "תחומי עיסוק",
-    line1: "חמישה תחומים,",
-    line2: "עורך דין אחד.",
-    intro: "בחרו את הנושא ושלחו הודעה. ההודעה בוואטסאפ תיפתח עם שם התחום, כדי שתוכלו פשוט לכתוב מה קרה.",
+    heading: "תחומי עיסוק.",
   },
 
   // Five areas, in this order, confirmed with Yossi on 2026-10-04. Service lists approved 2026-11-24 (the enduring power
@@ -117,19 +117,19 @@ export const siteContent = {
     {
       id: "family",
       tabLabel: "דיני משפחה וירושה",
-      headline: "כשהמשפחה משתנה, צריך מישהו יציב לצידכם.",
-      lead: "מעבר להיבטים המשפטיים, מצבים משפחתיים דורשים שיקול דעת, רגישות והבנה של ההשלכות לטווח הארוך.",
+      headline: "כשהמשפחה משתנה, צריך מישהו מקצועי לצידכם.",
+      lead: "מצבים משפחתיים דורשים שיקול דעת, רגישות, הבנה של המצב המשפטי ושל ההשלכות לטווח הארוך.",
       services: [
         "גירושין וחלוקת רכוש",
         "מחלוקות בין בני משפחה",
         "צוואות, ירושות ועיזבונות",
         "צווי ירושה",
         "צווי הורות פסיקתיים",
-        "העברות במתנה",
-        "ייפוי כוח מתמשך",
+        "הסכמי ממון",
+        "ידועים בציבור",
       ],
       whatsappTopic: "דיני משפחה וירושה",
-      ctaLabel: "שאלה בנושא משפחה",
+      ctaLabel: "צרו קשר עם משרדנו",
     },
     {
       id: "real-estate",
@@ -144,7 +144,7 @@ export const siteContent = {
         "תכנון ובנייה",
       ],
       whatsappTopic: "מקרקעין ונדל״ן",
-      ctaLabel: "שאלה בנושא נדל״ן",
+      ctaLabel: "צרו קשר עם משרדנו",
     },
     {
       id: "torts",
@@ -158,13 +158,13 @@ export const siteContent = {
         "תאונות ונזקי גוף",
       ],
       whatsappTopic: "נזיקין וביטוח",
-      ctaLabel: "שאלה בנושא ביטוח",
+      ctaLabel: "צרו קשר עם משרדנו",
     },
     {
       id: "civil",
       tabLabel: "משפט אזרחי ומסחרי",
-      headline: "לא כל מחלוקת חייבת להגיע לבית המשפט.",
-      lead: "קודם בודקים אם אפשר להגיע להסכמה, במשא ומתן או בגישור. כשאין ברירה, ייצוג מלא לאורך כל ההליך.",
+      headline: "טיפול בתחומי המשפט האזרחי והמסחרי.",
+      lead: "משא ומתן, גישור וניהול הליכים משפטיים.",
       services: [
         "הפרת חוזים והסכמים",
         "מחלוקות כספיות ועסקיות",
@@ -173,16 +173,16 @@ export const siteContent = {
         "גישור ויישוב סכסוכים",
       ],
       whatsappTopic: "משפט אזרחי ומסחרי",
-      ctaLabel: "שאלה בנושא עסקי",
+      ctaLabel: "צרו קשר עם משרדנו",
     },
     {
       id: "notary",
       tabLabel: "נוטריון",
       headline: "אישור נוטריוני, באותו משרד ובאותה שיחה.",
-      lead: "אימות חתימות, העתקים, תרגומים וייפויי כוח נוטריוניים, בלי לחפש משרד נוסף.",
-      services: ["אימות חתימה", "העתק נאמן למקור", "תרגום נוטריוני", "ייפוי כוח נוטריוני"],
+      lead: "אימות חתימות, תרגומים, צוואות, הסכמי ממון וייפויי כוח, בלי לחפש משרד נוסף.",
+      services: ["אימות חתימה", "תרגום נוטריוני", "ייפוי כוח נוטריוני", "צוואות", "הסכמי ממון"],
       whatsappTopic: "שירותי נוטריון",
-      ctaLabel: "תיאום אישור נוטריוני",
+      ctaLabel: "צרו קשר עם משרדנו",
     },
   ],
 
@@ -237,8 +237,8 @@ export const siteContent = {
 
   process: [
     {
-      title: "שולחים הודעה או מתקשרים",
-      body: "כמה משפטים על מה שקרה מספיקים. בשיחה קצרה תדעו בדיוק אילו מסמכים להביא.",
+      title: "יצירת קשר עם משרדנו",
+      body: "לאחר שיחה קצרה תקבלו הנחיות להמשך הטיפול.",
     },
     {
       title: "נפגשים במשרד",
@@ -291,14 +291,13 @@ export const siteContent = {
   visit: {
     eyebrow: "הגעה למשרד",
     heading: "איפה אנחנו",
-    whatsappCta: "לתיאום פגישה בוואטסאפ",
+    whatsappCta: "צרו קשר",
     mapLabel: "מפת המיקום של המשרד, פתיחה ב-Google Maps",
   },
 
   faqHead: {
-    eyebrow: "שאלות נפוצות",
-    heading: "לפני שפונים.",
-    intro: "לא מצאתם תשובה? שלחו את השאלה בוואטסאפ.",
+    heading: "שאלות נפוצות.",
+    intro: "לעוד מידע, צרו קשר עם משרדנו.",
   },
 
   // Answers come from Yossi. An answer still marked "[placeholder...]" shows on previews only;
@@ -307,11 +306,6 @@ export const siteContent = {
     {
       question: "איך קובעים פגישה?",
       answer: `שולחים הודעה בוואטסאפ או מתקשרים ל-${office.phoneDisplay}. כמה משפטים על מה שקרה מספיקים כדי להתחיל.`,
-    },
-    // Never a price on the site (owner decision).
-    {
-      question: "כמה עולה פגישת הייעוץ הראשונה?",
-      answer: "את עלות הפגישה הראשונה אפשר לברר מראש, בשיחת הטלפון הקצרה שלפני הפגישה, כך שמגיעים בלי הפתעות.",
     },
     {
       question: "מה כדאי להביא לפגישה?",

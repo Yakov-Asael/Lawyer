@@ -795,3 +795,33 @@ html.motion .sheet-panel {
     opacity: 0;
   }
 }
+
+/* Hero practice-area list (spec 03, Yossi 2026-11-29): two columns, each item led by a brass dot.
+   Each item is a two-track grid (dot, text), so a wrapped item keeps its second line under the text, and the dot
+   sits on the first line's centre. Logical properties only, so it mirrors in RTL. */
+.hero-areas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 640px) {
+  .hero-areas { grid-template-columns: repeat(2, max-content); column-gap: 28px; }
+}
+.hero-areas > li {
+  display: grid;
+  grid-template-columns: 5px minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: start;
+}
+.hero-areas > li::before {
+  content: "";
+  inline-size: 5px;
+  block-size: 5px;
+  margin-block-start: calc(0.8em - 2.5px);
+  margin-block-start: calc(0.5lh - 2.5px);
+  border-radius: 999px;
+  background: var(--color-brass);
+}

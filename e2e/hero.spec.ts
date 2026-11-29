@@ -18,21 +18,21 @@ test("one h1, portrait alt, decorative seal", async ({ page }) => {
 test("hero WhatsApp opens wa.me with the generic greeting; call uses tel:", async ({ page }) => {
   await page.goto("/");
   const hero = page.locator("section[aria-labelledby=hero-title]");
-  const wa = hero.getByRole("link", { name: "שלחו הודעה בוואטסאפ" });
+  const wa = hero.getByRole("link", { name: "צרו קשר בוואטסאפ", exact: true });
   const url = new URL((await wa.getAttribute("href"))!);
   expect(url.origin + url.pathname).toBe("https://wa.me/972522521127");
   expect(url.searchParams.get("text")).toBe(WA_GENERIC);
   await expect(hero.getByRole("link", { name: "חיוג ל-052-252-1127" })).toHaveAttribute("href", "tel:+972522521127");
 });
 
-test("phone first viewport shows H1, sub and both contact buttons", async ({ page, isMobile }) => {
+test("phone first viewport shows H1, the area list and both contact buttons", async ({ page, isMobile }) => {
   test.skip(!isMobile, "390x844 only");
   await page.goto("/");
   const hero = page.locator("section[aria-labelledby=hero-title]");
   for (const el of [
     hero.locator("h1"),
-    hero.locator("p").first(),
-    hero.getByRole("link", { name: "שלחו הודעה בוואטסאפ" }),
+    hero.getByTestId("hero-areas"),
+    hero.getByRole("link", { name: "צרו קשר בוואטסאפ", exact: true }),
     hero.getByRole("link", { name: "חיוג ל-052-252-1127" }),
   ]) {
     await expect(el).toBeInViewport({ ratio: 1 });
@@ -147,4 +147,20 @@ test("screenshots", async ({ page }, info) => {
   await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running"));
   await page.waitForTimeout(400);
   await page.screenshot({ path: `test-results/screens/hero-${info.project.name}.png` });
+});
+
+test("area list: two columns, a wrapped item keeps its second line under its own text", async ({ page }) => {
+  await page.goto("/");
+  const items = page.getByTestId("hero-areas").locator("li");
+  await expect(items).toHaveText(["משפחה וירושה", "נדל״ן", "נזיקין וביטוח", "משפט אזרחי ומסחרי", "ייפוי כוח מתמשך ושירותי נוטריון"]);
+  const lines = await items.evaluateAll((lis) =>
+    lis.map((li) => {
+      const r = document.createRange();
+      r.selectNodeContents(li);
+      const rects = [...r.getClientRects()].filter((x) => x.width > 0);
+      return rects.map((x) => Math.round(x.right)); // RTL: lines start at the right edge
+    }),
+  );
+  for (const starts of lines) expect(new Set(starts).size).toBe(1);
+  await expect(page.locator("section[aria-labelledby=hero-title]")).toContainText("ליווי אישי ומקצועי מהשיחה הראשונה.");
 });
