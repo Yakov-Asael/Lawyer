@@ -32,7 +32,7 @@ test("Waze opens the address, Maps opens the Google Business Profile, both in a 
 
 test("WhatsApp button uses the generic greeting", async ({ page }) => {
   await page.goto("/");
-  const wa = page.locator(SECTION).getByRole("link", { name: "לתיאום פגישה בוואטסאפ" });
+  const wa = page.locator(SECTION).getByRole("link", { name: "צרו קשר בוואטסאפ" });
   expect(new URL((await wa.getAttribute("href"))!).searchParams.get("text")).toBe("שלום עו״ד שוקרון כהן, אשמח להתייעץ.");
 });
 

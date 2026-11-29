@@ -118,6 +118,7 @@ export const Site = z
       menuLabel: copy,
       openMenu: copy,
       closeMenu: copy,
+      whatsappSuffix: copy,
     }),
     /** Seal brand mark (spec 01): ring text around the monogram, and the word under it. */
     brand: z.object({ sealRing: copy, sealSub: copy }),
@@ -128,15 +129,16 @@ export const Site = z
       kicker: copy,
       line1: copy,
       line2: copy,
-      sub: copy,
-      /** The personal-handling sentence inside `sub`, set in on-dark 600 (spec 03). */
-      subEmphasis: copy,
+      /** The practice areas as a short list under the H1 (Yossi, 2026-11-29). */
+      areas: z.array(copy).min(3).max(6),
+      /** One line on the personal approach, under the list, set in on-dark 600 (spec 03). */
+      promise: copy,
       portraitAlt: copy,
     }),
     statement: z.object({ label: copy, text: copy, highlight: copy, footLabel: copy, footText: copy }),
     years: z.object({ eyebrow: copy, heading: copy, body: copy }),
     /** Head of the practice-areas section (spec 06). */
-    areas: z.object({ eyebrow: copy, line1: copy, line2: copy, intro: copy }),
+    areas: z.object({ heading: copy }),
     practiceAreas: z.array(PracticeArea).length(5),
     /** Reviews section copy (spec 09). */
     reviewsHead: z.object({
@@ -192,7 +194,7 @@ export const Site = z
     /** Visit section copy (spec 11). Address, hours and access come from `office`. */
     visit: z.object({ eyebrow: copy, heading: copy, whatsappCta: copy, mapLabel: copy }),
     /** FAQ section copy (spec 10). */
-    faqHead: z.object({ eyebrow: copy, heading: copy, intro: copy }),
+    faqHead: z.object({ heading: copy, intro: copy }),
     faq: z.array(Faq).min(3),
     finalCta: z.object({ line1: copy, line2: copy, body: copy }),
     legal: z.object({
@@ -241,10 +243,6 @@ export const Site = z
       description: copy.max(155),
       ogImageAlt: copy,
     }),
-  })
-  .refine((s) => s.hero.sub.includes(s.hero.subEmphasis), {
-    message: "hero.subEmphasis must appear verbatim in hero.sub",
-    path: ["hero", "subEmphasis"],
   })
   .refine((s) => s.about.heading.join(" ") === s.office.name, {
     message: "about.heading lines must join to office.name",

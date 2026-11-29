@@ -22,7 +22,7 @@ export function LegalHeader() {
           <ArrowRight className="size-[18px]" strokeWidth={1.8} aria-hidden="true" />
           {site.legal.backLabel}
         </a>
-        <ContactButtons tone="dark" size="compact" label={site.ui.whatsappShort} className="hidden nav:flex" />
+        <ContactButtons tone="dark" size="compact" iconOnly className="hidden nav:flex" />
       </div>
     </header>
   );

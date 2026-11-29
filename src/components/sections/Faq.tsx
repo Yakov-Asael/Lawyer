@@ -20,7 +20,6 @@ export function Faq() {
     >
       <SectionHeading
         id="faq-title"
-        eyebrow={head.eyebrow}
         lines={[head.heading]}
         by="word"
         intro={head.intro}

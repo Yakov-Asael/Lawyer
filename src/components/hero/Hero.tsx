@@ -3,7 +3,6 @@ import { site } from "@content/data";
 import { Fragment, type CSSProperties } from "react";
 import { Parallax } from "@/components/motion";
 import { ContactButtons, Ruled, Seal } from "@/components/shared";
-import { splitAround } from "@/lib/emphasis";
 import portrait from "../../../design/assets/yossi-shukrun-cohen-portrait.webp";
 
 /**
@@ -16,7 +15,6 @@ import portrait from "../../../design/assets/yossi-shukrun-cohen-portrait.webp";
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 export function Hero() {
   const { hero, office } = site;
-  const sub = splitAround(hero.sub, hero.subEmphasis);
 
   return (
     <section
@@ -46,14 +44,17 @@ export function Hero() {
               </Fragment>
             ))}
           </h1>
-          <p
+          <div
             style={delay(400)}
-            className="hero-in mt-[18px] max-w-[34em] text-[15px] text-on-dark-soft tablet:mt-7 tablet:text-[clamp(17px,1.35vw,20px)]"
+            className="hero-in mt-[18px] max-w-[38em] text-[15px] text-on-dark-soft tablet:mt-7 tablet:text-[clamp(17px,1.35vw,20px)]"
           >
-            {sub.before}
-            {sub.match && <strong className="font-semibold text-on-dark">{sub.match}</strong>}
-            {sub.after}
-          </p>
+            <ul data-testid="hero-areas" className="hero-areas">
+              {hero.areas.map((area) => (
+                <li key={area}>{area}</li>
+              ))}
+            </ul>
+            <p className="mt-3 font-semibold text-on-dark tablet:mt-4">{hero.promise}</p>
+          </div>
           <div style={delay(550)} className="hero-in mt-6 tablet:mt-[34px]">
             <ContactButtons
               tone="dark"

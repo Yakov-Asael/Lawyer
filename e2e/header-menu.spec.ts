@@ -80,7 +80,7 @@ test.describe("mobile menu", () => {
     await page.goto("/");
     await page.getByRole("button", { name: "פתיחת תפריט" }).click();
     const dialog = page.getByRole("dialog", { name: "תפריט" });
-    await expect(dialog.getByRole("link", { name: "שלחו הודעה בוואטסאפ" })).toHaveAttribute("href", /^https:\/\/wa\.me\/972522521127\?text=/);
+    await expect(dialog.getByRole("link", { name: "צרו קשר בוואטסאפ" })).toHaveAttribute("href", /^https:\/\/wa\.me\/972522521127\?text=/);
     await expect(dialog.getByRole("link", { name: "חיוג ל-052-252-1127" })).toHaveAttribute("href", "tel:+972522521127");
   });
 

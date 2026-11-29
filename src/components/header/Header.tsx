@@ -23,7 +23,7 @@ export function Header() {
           </a>
         ))}
       </nav>
-      <ContactButtons tone="dark" size="compact" label={site.ui.whatsappShort} className="hidden nav:flex" />
+      <ContactButtons tone="dark" size="compact" iconOnly className="hidden nav:flex" />
       <MobileMenu hasReviews={getApprovedReviews().length > 0} />
     </header>
   );
