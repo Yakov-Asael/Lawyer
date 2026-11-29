@@ -30,7 +30,7 @@ or a phone call started. The site is Hebrew-only and RTL from day one, and must 
 - Zod for the content contract and any external input
 - Vitest for unit tests, Playwright for visual/E2E checks
 - pnpm as package manager
-- Deploy: Netlify (free plan, commercial use allowed), deploy preview per branch. Not Vercel: its free Hobby plan
+- Deploy: Netlify (free plan, commercial use allowed; Personal plan for 2026-11-29 to 2026-12-23), deploy preview per branch. Not Vercel: its free Hobby plan
   forbids commercial use.
 - Cross-cutting from day one: Hebrew RTL, accessibility (IS 5568), fast mobile load
 
@@ -99,9 +99,16 @@ Generic, templated, "default-looking" output is a failed result, not a done one.
 - If it looks simple, templated, or old-fashioned, it isn't finished. Raise the bar and iterate.
 
 ## Git & workflow
-- Branch per task: `feat/<slug>`, `fix/<slug>`. Small, focused commits.
-- `main` is always releasable. No direct pushes to `main`, even solo (self-imposed until branch protection is set).
-- Rebase on `main` before opening a PR.
+- Branch per task: `feat/<slug>`, `fix/<slug>`, `docs/<slug>`. Small, focused commits.
+- **Two long-lived branches.** `integration` collects finished work; `main` is production. Every merge to `main` is a
+  Netlify production deploy, and each one costs credits (15 of 300 a month on Free; the free month ran out after
+  21 deploys in five days, 2026-11). Deploy previews are free.
+- Task PRs target `integration`. Branch from and rebase on `integration`. A 🟢 PR (all checks green, nothing
+  sensitive) is merged there without asking.
+- **Release** = one PR from `integration` to `main`, opened when a round is done and the user approves it. Never merge
+  to `main` automatically, never push to it directly, and don't open a release for a single small change unless the
+  user asks for it. After the merge, confirm the production deploy reached Published and check the live site.
+- If a production deploy shows "Skipped" in Netlify, check Usage & billing before anything else.
 
 ## When unsure
 Don't guess on anything architectural, legal, or brand-related. Present options in a table with a recommendation,
