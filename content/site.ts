@@ -261,8 +261,8 @@ export const siteContent = {
       years: "שנה",
       licenseValue: "עו״ד {lawyer} · נוטריון {notary}",
     },
-    // The meeting room at the office (photo from Yossi, 2026-11-29), so it is described, not decorative.
-    photoAlt: "חדר הישיבות במשרד, עם שולחן עץ וכיסאות",
+    // Same portrait as the hero (decorative, so no alt). The meeting-room photo was tried and rejected (2026-11-30).
+    photoAlt: "",
     // First person (owner decision, 2026-10-04); the rest of the site stays neutral. No signature (owner decision).
     paragraphs: [
       "העיקרון שמנחה אותי הוא שאין שני תיקים זהים ואין שני לקוחות זהים. לכן כל מקרה מתחיל בהיכרות עם האדם שמאחורי הבעיה: העובדות, המטרות, הצרכים והחששות. רק אחר כך בוחנים את כל האפשרויות, המשפטיות והמעשיות, ובוחרים יחד את הדרך המתאימה.",

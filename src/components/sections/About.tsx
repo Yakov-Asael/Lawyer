@@ -2,7 +2,7 @@ import Image from "next/image";
 import { site } from "@content/data";
 import { Parallax, Reveal } from "@/components/motion";
 import { SectionHeading } from "@/components/shared";
-import officePhoto from "../../../design/assets/office-meeting-room.webp";
+import portrait from "../../../design/assets/yossi-shukrun-cohen-portrait.webp";
 
 /**
  * About (spec 08): the person the client will meet, with verifiable facts only.
@@ -34,12 +34,12 @@ export function About() {
       <Reveal className="relative aspect-[4/5] w-full max-w-[460px] overflow-hidden rounded-lg bg-bark">
         <Parallax factor={0.07} className="absolute inset-x-0 -top-[8%] h-[116%]">
           <Image
-            src={officePhoto}
+            src={portrait}
             alt={about.photoAlt}
             fill
             sizes="(min-width: 900px) 460px, 100vw"
             quality={90}
-            className="object-cover object-center"
+            className="object-cover object-[50%_25%]"
           />
         </Parallax>
       </Reveal>
