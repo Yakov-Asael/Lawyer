@@ -261,7 +261,7 @@ export const siteContent = {
       years: "שנה",
       licenseValue: "עו״ד {lawyer} · נוטריון {notary}",
     },
-    // Same portrait as the hero for now (decorative, so no alt). An office or at-work photo is an open item.
+    // Same portrait as the hero (decorative, so no alt). The meeting-room photo was tried and rejected (2026-11-30).
     photoAlt: "",
     // First person (owner decision, 2026-10-04); the rest of the site stays neutral. No signature (owner decision).
     paragraphs: [

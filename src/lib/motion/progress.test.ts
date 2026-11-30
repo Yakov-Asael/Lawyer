@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clamp01, foldHidden, foldProgress, overlapRatio, readingProgress, remap, viewportProgress } from "./progress";
+import { clamp01, coverFade, fileStickTop, overlapRatio, readingProgress, remap, viewportProgress } from "./progress";
 
 describe("clamp01", () => {
   it("clamps to the unit range", () => {
@@ -69,17 +69,17 @@ describe("overlapRatio", () => {
   });
 });
 
-describe("file stack fold (spec 06)", () => {
-  it("lifts from 0 to 1 over the fold span as the next file reaches the stick line", () => {
-    expect(foldProgress(128 + 220)).toBe(0);
-    expect(foldProgress(128 + 110)).toBe(0.5);
-    expect(foldProgress(128)).toBe(1);
-    expect(foldProgress(900)).toBe(0);
+describe("file stack cascade (spec 06)", () => {
+  it("sticks each file one tab lower than the previous", () => {
+    expect([0, 1, 2, 3, 4].map((i) => fileStickTop(i))).toEqual([128, 172, 216, 260, 304]);
   });
 
-  it("hides a file once the file two later is near the stick line", () => {
-    expect(foldHidden(undefined)).toBe(false);
-    expect(foldHidden(400)).toBe(false);
-    expect(foldHidden(150)).toBe(true);
+  it("fades a covered file's content by 40% overlap, and snaps with motion off", () => {
+    expect(coverFade(0)).toBe(0);
+    expect(coverFade(0.2)).toBe(0.5);
+    expect(coverFade(0.4)).toBe(1);
+    expect(coverFade(0.9)).toBe(1);
+    expect(coverFade(0.1, false)).toBe(0);
+    expect(coverFade(0.3, false)).toBe(1);
   });
 });

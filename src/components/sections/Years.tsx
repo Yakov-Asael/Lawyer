@@ -33,7 +33,7 @@ export function Years() {
       aria-labelledby="years-title"
       className="on-dark relative grid items-center gap-[30px] overflow-hidden rounded-lg bg-field px-gutter py-[clamp(60px,8vw,120px)] text-on-dark desk:grid-cols-[auto_1fr] desk:gap-[clamp(40px,6vw,100px)]"
     >
-      <div aria-hidden="true" dir="ltr" className="relative type-numeral tracking-[-0.04em] tabular-nums">
+      <div aria-hidden="true" dir="ltr" className="relative justify-self-start type-numeral tracking-[-0.04em] tabular-nums">
         <span className="years-outline">{office.yearsOfPractice}</span>
         <span ref={fill} className="years-fill absolute inset-0 text-brass will-change-[clip-path]">
           {office.yearsOfPractice}
