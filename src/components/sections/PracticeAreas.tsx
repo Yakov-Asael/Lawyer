@@ -2,12 +2,14 @@ import { site, type PracticeArea } from "@content/data";
 import { SectionHeading } from "@/components/shared";
 import { ButtonLink } from "@/components/ui/button";
 import { waLink, waName } from "@/lib/contact";
+import { fileStickTop } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { FileStack } from "./FileStack";
 
 /**
- * Practice areas as stacked court files (spec 06). Every file sticks at 128px; FileStack folds the stack so only the
- * previous and the current tab show. Colours follow the file order: ink, field, paper, ink, brass.
+ * Practice areas as stacked court files (spec 06). File i sticks at `fileStickTop(i)`, one tab below the previous, so
+ * every earlier tab stays in view; FileStack fades a covered file's content. Colours follow the file order: ink,
+ * field, paper, ink, brass.
  */
 
 type Tone = { surface: string; dot: string; lead: string; rule: string; cta: "brass" | "ink" };
@@ -29,7 +31,8 @@ function CourtFile({ area, index }: { area: PracticeArea; index: number }) {
     <article
       data-file
       aria-labelledby={headingId}
-      className="sticky top-[128px]"
+      className="sticky"
+      style={{ top: fileStickTop(index) }}
     >
       <div
         className={cn(
@@ -46,6 +49,8 @@ function CourtFile({ area, index }: { area: PracticeArea; index: number }) {
           "grid min-h-[clamp(340px,44vh,420px)] gap-7 rounded-md rounded-ss-none p-[clamp(28px,4vw,52px)] pt-[52px] shadow-file",
           "tablet:pt-[clamp(28px,4vw,52px)] desk:grid-cols-[1.1fr_1fr] desk:items-start",
           tone.surface,
+          // A covered file keeps its surface and tab; its content fades (FileStack sets --covered).
+          "[&>*]:opacity-[calc(1-var(--covered,0))]",
         )}
       >
         <div>

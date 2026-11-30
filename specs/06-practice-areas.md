@@ -18,12 +18,12 @@ real estate, torts and insurance, civil and commercial, notary.
   `ink` button on light files).
 
 ## Motion (signature)
-- Files are `position: sticky`, `top: 128px`, so each new file slides over the previous one.
-- The stack folds to two tabs (owner feedback): as the next file arrives, the current one lifts 44px (one tab height)
-  with `translateY`, so at rest only the previous tab (at 84px) and the current tab (at 128px) are visible. Files two
-  or more back sit exactly under the previous one and are hidden (`visibility`), so a wider tab never peeks out.
-- A covered file only dims (`brightness(1 - overlap * .25)`). No scaling: every file keeps the same width so edges and
-  tabs stay aligned (owner feedback).
+- Binder (owner feedback, 2026-11-29; replaces the two-tab fold): file i is `position: sticky` at
+  `128px + i * 44px` (`fileStickTop`), so each new file slides over the previous one one tab lower, and every earlier
+  tab stays in view, like dividers in a binder. With all five arrived, tabs sit at 128, 172, 216, 260 and 304px.
+- A covered file keeps its surface and tab; its body content fades out (`--covered`, `coverFade`: full by 40%
+  overlap), so a narrower tab never shows the previous file's text beside it. It also dims
+  (`brightness(1 - overlap * .25)`). No scaling: every file keeps the same width so edges and tabs stay aligned.
 
 ## Behavior
 CTA → `waLink(whatsappTopic)`, e.g. "...אשמח להתייעץ בנושא דיני משפחה."
@@ -50,7 +50,7 @@ Each file is an `<article>` with its headline as `<h3>`; service lists are `<ul>
 ## Acceptance criteria
 - [ ] Tab and body touch with zero gap (measured) at 1440 and 390; tab right edge equals body right edge.
 - [ ] Each CTA opens WhatsApp with its own topic in the message.
-- [ ] While scrolling the stack, at most two tabs are visible at rest (previous at 84px, current at 128px), labels fully readable.
+- [ ] While scrolling the stack, every earlier tab stays visible, 44px apart from 128px, labels fully readable; covered content hidden.
 - [ ] All five bodies share the same left and right edges while stacked (measured).
 - [ ] Service lists come from content; no hardcoded items.
 
@@ -59,3 +59,7 @@ Each file is an `<article>` with its headline as `<h3>`; service lists are `<ul>
 - Every file is `sticky top-[128px]`. `FileStack` folds the stack: the current file lifts `44px * foldProgress`
   as the next one arrives (`foldProgress` in `src/lib/motion/progress.ts`, over 220px), and a file two places back is
   hidden (`foldHidden`). With motion off there is no lift or dimming; covered files are hidden under the current one.
+
+## Implementation update (2026-11-29, owner feedback)
+- The two-tab fold is replaced by the binder above. `FileStack` no longer lifts or hides files; it only sets
+  `--covered` and the dimming. With motion off there is no dimming, and covered content snaps out at 20% overlap.
