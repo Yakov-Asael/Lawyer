@@ -17,7 +17,8 @@ async function arriveAt(page: Page, index: number) {
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await page.evaluate((i) => {
     const file = document.querySelectorAll("#areas article[data-file]")[i]!;
-    window.scrollTo({ top: file.getBoundingClientRect().top + window.scrollY - 128, behavior: "instant" });
+    const stick = parseFloat(getComputedStyle(file).top);
+    window.scrollTo({ top: file.getBoundingClientRect().top + window.scrollY - stick, behavior: "instant" });
   }, index);
   await page.waitForTimeout(400);
 }
@@ -77,46 +78,49 @@ test("tab and body touch with no gap; tab edge flush with the body's start edge"
   }
 });
 
-test("the stack folds to two tabs: previous at 84px, current at 128px, older files hidden", async ({ page }) => {
+test("every earlier tab stays in view, one tab apart, labels readable (binder, 2026-11-29)", async ({ page }) => {
   await page.goto("/");
-  await arriveAt(page, 3);
+  await arriveAt(page, 4);
 
   const g = await geometry(page);
-  expect(Math.round(g[2]!.tab.top)).toBe(84);
-  expect(Math.round(g[3]!.tab.top)).toBe(128);
-  const vis = await visibility(page);
-  expect(vis.slice(0, 2)).toEqual(["hidden", "hidden"]);
-  expect(vis.slice(2, 4)).toEqual(["visible", "visible"]);
-  // Labels readable: both visible tabs are on top at their centre.
-  for (const i of [2, 3]) {
+  expect(g.map((f) => Math.round(f.tab.top))).toEqual([128, 172, 216, 260, 304]);
+  for (const [i, area] of AREAS.entries()) {
     const box = (await page.locator(FILES).nth(i).locator("> div").first().boundingBox())!;
     const hit = await page.evaluate(
       ([x, y]) => document.elementFromPoint(x!, y!)?.textContent ?? "",
       [box.x + box.width / 2, box.y + box.height / 2],
     );
-    expect(hit).toContain(AREAS[i]!.tab);
+    expect(hit).toContain(area.tab);
   }
   // Same left and right edges for every body (no scaling).
   const lefts = new Set(g.map((f) => Math.round(f.body.left)));
   const rights = new Set(g.map((f) => Math.round(f.body.right)));
   expect(lefts.size).toBe(1);
   expect(rights.size).toBe(1);
-  // The covered file dims; the current one does not.
-  const filters = await page.locator(FILES).evaluateAll((files) => files.map((f) => (f as HTMLElement).style.filter));
-  expect(filters[2]).toMatch(/brightness\(0\.\d+\)/);
-  expect(filters[3]).toBe("");
+  // Covered files dim and their content is gone, so no text peeks beside a narrower tab; the current one is untouched.
+  const state = await page.locator(FILES).evaluateAll((files) =>
+    files.map((f) => ({ filter: (f as HTMLElement).style.filter, content: getComputedStyle(f.children[1]!.children[0]!).opacity })),
+  );
+  for (const covered of state.slice(0, 4)) {
+    expect(covered.filter).toMatch(/brightness\(0\.\d+\)/);
+    expect(covered.content).toBe("0");
+  }
+  expect(state[4]).toEqual({ filter: "", content: "1" });
 });
 
 test.describe("reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
-  test("no lift and no dimming; covered files are hidden under the current one", async ({ page }) => {
+  test("same binder, no dimming or transform; covered content hidden", async ({ page }) => {
     await page.goto("/");
     await arriveAt(page, 3);
     const g = await geometry(page);
-    expect(Math.round(g[3]!.tab.top)).toBe(128);
-    expect((await visibility(page)).slice(0, 3)).toEqual(["hidden", "hidden", "hidden"]);
-    const styles = await page.locator(FILES).evaluateAll((files) => files.map((f) => getComputedStyle(f)).map((c) => c.filter + c.transform));
-    expect(styles.every((s) => s === "nonenone")).toBe(true);
+    expect(g.slice(0, 4).map((f) => Math.round(f.tab.top))).toEqual([128, 172, 216, 260]);
+    const state = await page.locator(FILES).evaluateAll((files) =>
+      files.map((f) => ({ fx: getComputedStyle(f).filter + getComputedStyle(f).transform, content: getComputedStyle(f.children[1]!.children[0]!).opacity })),
+    );
+    expect(state.every((s) => s.fx === "nonenone")).toBe(true);
+    expect(state.slice(0, 3).map((s) => s.content)).toEqual(["0", "0", "0"]);
+    expect(state[3]!.content).toBe("1");
   });
 });
 

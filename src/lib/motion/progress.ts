@@ -42,21 +42,23 @@ export function overlapRatio(card: Pick<DOMRect, "bottom" | "height">, next: Pic
   return clamp01((card.bottom - next.top) / card.height);
 }
 
-/** Practice-area stack geometry (spec 06): every file sticks here; each tab is this tall. */
+/**
+ * Practice-area stack geometry (spec 06): the first file sticks at 128px and each later one a tab lower, so every
+ * tab above the current file stays in view, like dividers in a binder (owner feedback, 2026-11-29).
+ */
 export const FILE_STICK_TOP = 128;
 export const FILE_TAB = 44;
-/** Distance over which a file lifts as the next one arrives. */
-export const FILE_FOLD_SPAN = 220;
 
-/**
- * How far the next file has arrived (0..1), from its untransformed top. The current file lifts by
- * `FILE_TAB * foldProgress`, so at rest only the previous tab (at 84px) and the current tab (at 128px) show.
- */
-export function foldProgress(nextTop: number, stick = FILE_STICK_TOP, span = FILE_FOLD_SPAN): number {
-  return clamp01((stick + span - nextTop) / span);
+/** Sticky top of the file at `index` (0-based). */
+export function fileStickTop(index: number, stick = FILE_STICK_TOP, tab = FILE_TAB): number {
+  return stick + index * tab;
 }
 
-/** A file is hidden once the file two places later has (nearly) reached the stick line, so no wider tab peeks out. */
-export function foldHidden(laterTop: number | undefined, stick = FILE_STICK_TOP, margin = 60): boolean {
-  return laterTop !== undefined && laterTop < stick + margin;
+/**
+ * How far a covered file's content has faded (0..1). Its tab stays; the body content goes, so a narrow tab on the
+ * next file never shows the previous file's text beside it. Full fade by 40% overlap; motion off snaps at 20%.
+ */
+export function coverFade(overlap: number, animated = true): number {
+  if (!animated) return overlap > 0.2 ? 1 : 0;
+  return clamp01(overlap / 0.4);
 }

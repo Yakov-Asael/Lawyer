@@ -21,10 +21,10 @@ test("name heading, content paragraphs and only content-backed facts", async ({ 
   await expect(page.locator(SECTION)).toContainText("העיקרון שמנחה אותי");
 });
 
-test("photo repeats the hero person, so it is decorative (empty alt)", async ({ page }) => {
+test("photo shows the office meeting room, described for screen readers", async ({ page }) => {
   await page.goto("/");
   const img = page.locator(`${SECTION} img`);
-  await expect(img).toHaveAttribute("alt", "");
+  await expect(img).toHaveAttribute("alt", "חדר הישיבות במשרד, עם שולחן עץ וכיסאות");
   await expect(img).toHaveAttribute("loading", "lazy");
 });
 
