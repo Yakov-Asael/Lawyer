@@ -67,3 +67,9 @@ Each file is an `<article>` with its headline as `<h3>`; service lists are `<ul>
 ## Implementation update (2026-12-04, audit 2026-12-02 #15)
 - Motion off (reduced motion, or "stop animations"): the files are not sticky. They follow one another, each with its
   own tab, so a covered file never leaves an empty surface on screen (it did, ~650px on phones). Variant `still:`.
+
+## Implementation update (2026-12-04, owner choice A)
+- A covered file no longer empties early (it left a large empty surface mid-scroll). Each line of its body
+  (`data-line`: heading, lead, button, service rows, note) stays fully visible until the next file's edge is 44px
+  away, then fades over 36px and is gone 8px before the edge (`lineFade`). Nothing peeks out beside the next file's
+  narrower tab. Dimming unchanged. Replaces `--covered` / `coverFade`.

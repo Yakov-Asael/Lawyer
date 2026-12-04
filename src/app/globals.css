@@ -834,3 +834,10 @@ html.motion .sheet-panel {
   border-radius: 999px;
   background: var(--color-brass);
 }
+
+/* Practice areas (spec 06): a faded line of a covered file shows again when it takes keyboard focus, so the focus
+   ring is never invisible. Beats FileStack's inline opacity. */
+[data-line]:focus-visible,
+[data-line]:focus-within {
+  opacity: 1 !important;
+}
