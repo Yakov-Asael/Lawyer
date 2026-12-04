@@ -6,12 +6,12 @@ a section, or the office in one tap. Replaces the Next.js default (English, unbr
 
 ## Content
 `site.notFound` (content contract): `metaTitle`, `kicker` ("שגיאה 404"), `title`, `body`, `homeLabel`, `linksLabel`.
-Section links reuse `navigation.menu` (hrefs prefixed with `/`). Contact pair: `ContactButtons` (shared, spec 01).
+Section links reuse `navigation.menu` (hrefs prefixed with `/`). Contact: the header pair (wide screens) and the dock (phones), not repeated in the page.
 
 ## Layout
 The legal template (specs 16, 17): slim `LegalHeader`, dark `LegalTitleCard` (kicker, title, body, actions), then a
 light row of section links. Footer, dock and accessibility menu come from the root layout as on every page.
-- Actions: brass "לעמוד הראשי" (full load to `/`) + the contact pair on dark (WhatsApp + call).
+- Action: brass "לעמוד הראשי" (full load to `/`).
 - Section links: a wrapped list of pill links on the page ground, under a small eyebrow label.
 
 ## Behavior and motion

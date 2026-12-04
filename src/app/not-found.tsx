@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { site } from "@content/data";
 import { LegalHeader } from "@/components/legal/LegalHeader";
 import { LegalTitleCard } from "@/components/legal/LegalTitleCard";
-import { ContactButtons, Eyebrow } from "@/components/shared";
+import { Eyebrow } from "@/components/shared";
 import { ButtonLink } from "@/components/ui/button";
 import { menuLinks } from "@/lib/navigation";
 import { getApprovedReviews } from "@/lib/reviews";
@@ -13,7 +13,8 @@ const copy = site.notFound;
 export const metadata: Metadata = { title: copy.metaTitle };
 
 /**
- * Branded 404 (spec 21), on the legal template: a way home, the section links, and the contact pair. Links to the
+ * Branded 404 (spec 21), on the legal template: a way home and the section links (the contact pair is in
+ * the header and the dock). Links to the
  * home page are full loads, like the legal back link: the home page sets its motion state before first paint.
  */
 export default function NotFound() {
@@ -25,13 +26,11 @@ export default function NotFound() {
           kicker={copy.kicker}
           title={copy.title}
           intro={copy.body}
+          // The contact pair is already in the header (wide screens) and the dock (phones).
           actions={
-            <>
-              <ButtonLink href="/" variant="brass">
-                {copy.homeLabel}
-              </ButtonLink>
-              <ContactButtons tone="dark" iconOnly />
-            </>
+            <ButtonLink href="/" variant="brass">
+              {copy.homeLabel}
+            </ButtonLink>
           }
         />
         <nav

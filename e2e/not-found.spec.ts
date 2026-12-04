@@ -13,7 +13,7 @@ test("an unknown path answers 404 with the branded Hebrew page", async ({ page }
   await expect(page.locator("main#content")).toHaveCount(1);
 });
 
-test("a way home, the section links and the contact pair", async ({ page }) => {
+test("a way home, the section links, and contact one tap away", async ({ page }) => {
   await page.goto("/some/old-link");
   const main = page.locator("main");
   await expect(main.getByRole("link", { name: "לעמוד הראשי" })).toHaveAttribute("href", "/");
@@ -21,8 +21,8 @@ test("a way home, the section links and the contact pair", async ({ page }) => {
   const hrefs = await sections.evaluateAll((links) => links.map((a) => a.getAttribute("href")));
   expect(hrefs.length).toBeGreaterThanOrEqual(4);
   for (const href of hrefs) expect(href).toMatch(/^\/#[a-z]+$/);
-  await expect(main.getByRole("link", { name: "וואטסאפ" })).toHaveAttribute("href", /^https:\/\/wa\.me\/972522521127/);
-  await expect(main.getByRole("link", { name: "חיוג ל-052-252-1127" })).toHaveAttribute("href", "tel:+972522521127");
+  // Contact comes from the header (wide) or the dock (phones), not repeated in the page.
+  await expect(page.locator('a[href="tel:+972522521127"]:visible').first()).toBeVisible();
 });
 
 test("section links are outlined pills, not bare text", async ({ page }) => {
