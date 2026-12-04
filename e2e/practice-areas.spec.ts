@@ -23,9 +23,6 @@ async function arriveAt(page: Page, index: number) {
   await page.waitForTimeout(400);
 }
 
-const visibility = (page: Page) =>
-  page.locator(FILES).evaluateAll((files) => files.map((f) => getComputedStyle(f).visibility));
-
 const geometry = (page: Page) =>
   page.locator(FILES).evaluateAll((files) =>
     files.map((f) => {
@@ -108,21 +105,32 @@ test("every earlier tab stays in view, one tab apart, labels readable (binder, 2
   expect(state[4]).toEqual({ filter: "", content: "1" });
 });
 
-test.describe("reduced motion", () => {
-  test.use({ reducedMotion: "reduce" });
-  test("same binder, no dimming or transform; covered content hidden", async ({ page }) => {
-    await page.goto("/");
-    await arriveAt(page, 3);
-    const g = await geometry(page);
-    expect(g.slice(0, 4).map((f) => Math.round(f.tab.top))).toEqual([128, 172, 216, 260]);
-    const state = await page.locator(FILES).evaluateAll((files) =>
-      files.map((f) => ({ fx: getComputedStyle(f).filter + getComputedStyle(f).transform, content: getComputedStyle(f.children[1]!.children[0]!).opacity })),
-    );
-    expect(state.every((s) => s.fx === "nonenone")).toBe(true);
-    expect(state.slice(0, 3).map((s) => s.content)).toEqual(["0", "0", "0"]);
-    expect(state[3]!.content).toBe("1");
+for (const mode of ["reduced motion", "stop animations"] as const) {
+  test.describe(mode, () => {
+    test.use(mode === "reduced motion" ? { reducedMotion: "reduce" } : {});
+    // Audit 2026-12-02 #15: a covered file left an empty surface (~650px on phones). Motion off, the files follow one
+    // another instead, each with its own tab, and nothing is covered or faded.
+    test("files in flow, not stacked: no covered file, all content shown, no dimming", async ({ page }) => {
+      if (mode === "stop animations") {
+        await page.addInitScript(() => localStorage.setItem("shc-a11y", JSON.stringify({ size: 0, on: ["still"] })));
+      }
+      await page.goto("/");
+      await arriveAt(page, 3);
+      const state = await page.locator(FILES).evaluateAll((files) =>
+        files.map((f) => ({
+          position: getComputedStyle(f).position,
+          fx: getComputedStyle(f).filter + getComputedStyle(f).transform,
+          content: getComputedStyle(f.children[1]!.children[0]!).opacity,
+        })),
+      );
+      expect(state.map((s) => s.position)).toEqual(Array(5).fill("static"));
+      expect(state.every((s) => s.fx === "nonenone")).toBe(true);
+      expect(state.map((s) => s.content)).toEqual(Array(5).fill("1"));
+      const g = await geometry(page);
+      for (const [i, f] of g.slice(1).entries()) expect(f.tab.top).toBeGreaterThan(g[i]!.body.top); // in order, no overlap
+    });
   });
-});
+}
 
 test("text on every file meets 4.5:1", async ({ page }) => {
   await page.goto("/");

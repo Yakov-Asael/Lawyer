@@ -3,6 +3,15 @@
 
 /* `on-dark:` styles apply inside dark grounds (hero, years, reviews, final CTA). */
 @custom-variant on-dark (&:where(.on-dark, .on-dark *));
+/* Motion off: the OS reduced-motion setting, or "stop animations" in the accessibility menu (spec 15). */
+@custom-variant still {
+  @media (prefers-reduced-motion: reduce) {
+    @slot;
+  }
+  &:where(html.a11y-still *) {
+    @slot;
+  }
+}
 
 /*
  * Design tokens: the only place raw values live (design/tokens.md).
