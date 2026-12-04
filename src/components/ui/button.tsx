@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
  * shadcn/ui Button, with the site's variants (spec 01).
  * No Radix Slot: links use <ButtonLink> (or buttonVariants on an <a>), which keeps the dependency list as approved.
  */
-export const buttonVariants = cva(
+const buttonClasses = cva(
   [
     "inline-flex shrink-0 items-center justify-center gap-2.5 rounded-pill border-[1.5px] border-transparent",
     "text-[15px] font-bold whitespace-nowrap text-trim no-underline tablet:text-base",
@@ -51,7 +51,15 @@ export const buttonVariants = cva(
   },
 );
 
-export type ButtonVariantProps = VariantProps<typeof buttonVariants>;
+export type ButtonVariantProps = VariantProps<typeof buttonClasses>;
+
+/**
+ * The button classes, merged: a variant's border/colour replaces the base `border-transparent`. Unmerged, both reach
+ * the element and the stylesheet order decides, which dropped the `line` border on plain <a> links (2026-12-04).
+ */
+export function buttonVariants(props?: ButtonVariantProps): string {
+  return cn(buttonClasses(props));
+}
 
 export function Button({
   className,

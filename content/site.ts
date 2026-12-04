@@ -341,6 +341,15 @@ export const siteContent = {
     contactLabels: { phone: "טלפון", email: "דוא״ל", address: "כתובת" },
   },
 
+  notFound: {
+    metaTitle: "הדף לא נמצא",
+    kicker: "שגיאה 404",
+    title: "הדף שחיפשתם לא נמצא.",
+    body: "ייתכן שהקישור שגוי או שהדף הועבר. אפשר לחזור לעמוד הראשי, לעבור ישר לאחד הנושאים, או לפנות למשרד.",
+    homeLabel: "לעמוד הראשי",
+    linksLabel: "נושאים באתר",
+  },
+
   reviewForm: {
     open: "השאירו המלצה",
     title: "השאירו המלצה",
