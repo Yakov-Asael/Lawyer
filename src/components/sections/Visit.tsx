@@ -1,8 +1,8 @@
-import { MapPin } from "lucide-react";
+import { MapPin, Phone } from "lucide-react";
 import { site } from "@content/data";
 import { WazeIcon, WhatsAppIcon } from "@/components/icons";
 import { Reveal } from "@/components/motion";
-import { NumText, SectionHeading } from "@/components/shared";
+import { NumText, PhoneText, SectionHeading } from "@/components/shared";
 import { ButtonLink } from "@/components/ui/button";
 import { mapsLink, waLink, waName, wazeLink } from "@/lib/contact";
 
@@ -21,6 +21,11 @@ export function Visit() {
           <SectionHeading id="visit-title" eyebrow={visit.eyebrow} lines={[visit.heading]} />
           <Reveal as="p" delay={80} className="mt-[22px] font-serif text-[1.1rem] font-bold tablet:text-[clamp(1.4rem,2.2vw,1.9rem)]">
             {office.address}, {office.city}
+          </Reveal>
+          <Reveal as="p" delay={100} data-testid="visit-phone" className="mt-2 font-serif text-[1.1rem] font-bold tablet:text-[clamp(1.4rem,2.2vw,1.9rem)]">
+            <PhoneText className="inline-flex min-h-11 items-center gap-2.5 text-ink underline decoration-brass decoration-[1.5px] underline-offset-[6px] transition-colors hover:decoration-ink">
+              <Phone strokeWidth={1.8} aria-hidden="true" className="size-[0.85em] shrink-0 text-brass-deep" />
+            </PhoneText>
           </Reveal>
           {office.accessAndParking && (
             <Reveal as="p" delay={120} data-testid="visit-access" className="mt-3 max-w-[28em] text-[15px] text-muted tablet:text-[17px]">

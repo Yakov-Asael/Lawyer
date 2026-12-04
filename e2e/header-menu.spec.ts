@@ -5,7 +5,7 @@ import { expect, test } from "./fixtures";
 test.describe("desktop header", () => {
   test.skip(({ isMobile }) => isMobile, "desktop only");
 
-  test("brand, four links, WhatsApp and call in one row; no number text", async ({ page }) => {
+  test("brand, four links, the number, WhatsApp and call in one row", async ({ page }) => {
     await page.goto("/");
     const header = page.getByRole("banner");
     const nav = header.getByRole("navigation", { name: "ניווט ראשי" });
@@ -14,6 +14,7 @@ test.describe("desktop header", () => {
     const parts = [
       header.getByRole("link", { name: /יוסי שוקרון כהן/ }),
       nav,
+      header.getByRole("link", { name: "052-252-1127", exact: true }),
       header.getByRole("link", { name: "וואטסאפ" }),
       header.getByRole("link", { name: "חיוג ל-052-252-1127" }),
     ];
@@ -26,7 +27,6 @@ test.describe("desktop header", () => {
     expect(Math.max(...centers) - Math.min(...centers)).toBeLessThan(12);
 
     await expect(header.getByRole("button", { name: "פתיחת תפריט" })).toBeHidden();
-    await expect(header).not.toContainText("052-252-1127");
   });
 });
 
