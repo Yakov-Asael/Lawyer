@@ -34,3 +34,6 @@ Icon links: `aria-label` "ניווט למשרד ב-Waze" / "המשרד ב-Google
 - [ ] Hours and access line render only when present in content.
 - [ ] Nothing overlays the map.
 - [ ] The iframe (when enabled) does not load before the section is near the viewport.
+
+## Implementation update (2026-12-04, owner choice B + C)
+- The number as text under the address (`PhoneText`, tel: link, phone icon at the reading start), same type as the address.

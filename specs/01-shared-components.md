@@ -58,3 +58,7 @@ not copied from the prototype.
 - [ ] Measured text center within 1.5px of the button's vertical center at 1440 and 390.
 - [ ] Every icon-only control has an `aria-label`.
 - [ ] Seal ring text reads correctly (right to left) in Chrome, Safari and Firefox.
+
+## Implementation update (2026-12-04, owner)
+- Exception to "the number is never button text": the phone dock call button shows it (spec 14). Elsewhere the number
+  appears as plain text links (`PhoneText`: visit, footer, wide header), not inside buttons.

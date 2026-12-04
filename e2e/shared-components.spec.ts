@@ -101,8 +101,8 @@ test("contact links open the right targets in a new tab", async ({ page }) => {
     await expect(link).toHaveAttribute("target", "_blank");
     await expect(link).toHaveAttribute("rel", /noopener/);
   }
-  // The number is never button text.
-  await expect(page.locator('[data-slot="button"]', { hasText: "052-252-1127" })).toHaveCount(0);
+  // The number is never button text, except the dock's call button (owner, 2026-12-04).
+  await expect(page.locator('[data-slot="button"]:not(nav[aria-label="יצירת קשר מהירה"] *)', { hasText: "052-252-1127" })).toHaveCount(0);
 });
 
 test("buttons show a 2px focus ring on keyboard focus", async ({ page, isMobile }) => {

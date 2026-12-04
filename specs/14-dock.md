@@ -26,3 +26,7 @@ Keep the two conversion actions one tap away on phones, after the visitor has le
 - [ ] Not visible on first load at 390x844; visible after scrolling past the hero.
 - [ ] Never covers the last lines of the footer (main reserves the space).
 - [ ] Tap targets ≥48px; labels readable at 200% text size.
+
+## Implementation update (2026-12-04, owner choice B + C)
+- The call button shows the number instead of "חיוג" (accessible name unchanged). Under 360px, where it cannot fit,
+  it falls back to "חיוג".

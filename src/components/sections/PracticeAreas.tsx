@@ -31,7 +31,9 @@ function CourtFile({ area, index }: { area: PracticeArea; index: number }) {
     <article
       data-file
       aria-labelledby={headingId}
-      className="sticky"
+      // Motion off: no stacking. The files follow one another, each with its own tab, so no covered file is ever left
+      // as an empty surface (audit 2026-12-02, #15).
+      className="sticky still:static"
       style={{ top: fileStickTop(index) }}
     >
       <div

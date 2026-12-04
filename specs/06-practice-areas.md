@@ -62,4 +62,8 @@ Each file is an `<article>` with its headline as `<h3>`; service lists are `<ul>
 
 ## Implementation update (2026-11-29, owner feedback)
 - The two-tab fold is replaced by the binder above. `FileStack` no longer lifts or hides files; it only sets
-  `--covered` and the dimming. With motion off there is no dimming, and covered content snaps out at 20% overlap.
+  `--covered` and the dimming. With motion off there is no dimming, and (since 2026-12-04, below) no stacking.
+
+## Implementation update (2026-12-04, audit 2026-12-02 #15)
+- Motion off (reduced motion, or "stop animations"): the files are not sticky. They follow one another, each with its
+  own tab, so a covered file never leaves an empty surface on screen (it did, ~650px on phones). Variant `still:`.
