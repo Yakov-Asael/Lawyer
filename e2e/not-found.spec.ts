@@ -34,3 +34,17 @@ test("section links are outlined pills, not bare text", async ({ page }) => {
     .evaluate((a) => getComputedStyle(a).borderTopColor);
   expect(border).not.toBe("rgba(0, 0, 0, 0)");
 });
+
+test.describe("browser in dark mode", () => {
+  test.use({ colorScheme: "dark" });
+  // The Next.js default 404 turned the page black in dark mode, and the navy footer vanished (owner, 2026-12-04).
+  test("the 404 keeps the site's light ground and readable footer", async ({ page }) => {
+    await page.goto("/some/old-link");
+    const [body, footer] = await page.evaluate(() => [
+      getComputedStyle(document.body).backgroundColor,
+      getComputedStyle(document.querySelector("footer p")!).color,
+    ]);
+    expect(body).toBe("rgb(248, 247, 244)");
+    expect(footer).toBe("rgb(20, 35, 58)");
+  });
+});
