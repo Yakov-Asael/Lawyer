@@ -55,10 +55,14 @@ export function fileStickTop(index: number, stick = FILE_STICK_TOP, tab = FILE_T
 }
 
 /**
- * How far a covered file's content has faded (0..1). Its tab stays; the body content goes, so a narrow tab on the
- * next file never shows the previous file's text beside it. Full fade by 40% overlap; motion off snaps at 20%.
+ * Opacity of one line of a covered file (heading, paragraph, button, list row), from the gap between the line's
+ * bottom and the next file's top edge (owner choice A, 2026-12-04). A line stays fully visible until the next file
+ * comes within 44px of it, then fades over 36px and is gone 8px before the edge reaches it. So the file never shows
+ * an empty surface, and no text peeks out beside the next file's narrower tab.
  */
-export function coverFade(overlap: number, animated = true): number {
-  if (!animated) return overlap > 0.2 ? 1 : 0;
-  return clamp01(overlap / 0.4);
+export const LINE_FADE_END = 8;
+export const LINE_FADE_SPAN = 36;
+
+export function lineFade(gap: number): number {
+  return clamp01((gap - LINE_FADE_END) / LINE_FADE_SPAN);
 }

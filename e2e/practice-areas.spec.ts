@@ -94,15 +94,45 @@ test("every earlier tab stays in view, one tab apart, labels readable (binder, 2
   const rights = new Set(g.map((f) => Math.round(f.body.right)));
   expect(lefts.size).toBe(1);
   expect(rights.size).toBe(1);
-  // Covered files dim and their content is gone, so no text peeks beside a narrower tab; the current one is untouched.
+  // Covered files dim, and every line under the next file is gone, so no text peeks beside a narrower tab; the current
+  // file is untouched.
   const state = await page.locator(FILES).evaluateAll((files) =>
-    files.map((f) => ({ filter: (f as HTMLElement).style.filter, content: getComputedStyle(f.children[1]!.children[0]!).opacity })),
+    files.map((f) => ({
+      filter: (f as HTMLElement).style.filter,
+      lines: [...f.querySelectorAll("[data-line]")].map((l) => getComputedStyle(l).opacity),
+    })),
   );
   for (const covered of state.slice(0, 4)) {
     expect(covered.filter).toMatch(/brightness\(0\.\d+\)/);
-    expect(covered.content).toBe("0");
+    expect(new Set(covered.lines)).toEqual(new Set(["0"]));
   }
-  expect(state[4]).toEqual({ filter: "", content: "1" });
+  expect(state[4]!.filter).toBe("");
+  expect(new Set(state[4]!.lines)).toEqual(new Set(["1"]));
+});
+
+// Owner choice A (2026-12-04): mid-scroll a covered file kept an empty surface. Now its lines stay until the next
+// file's edge reaches them: lines well above the edge are fully visible, lines at or under it are gone.
+test("mid-scroll: the covered file keeps its lines until the next file reaches them, nothing peeks", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => {
+    const next = document.querySelectorAll("#areas article[data-file]")[1]!;
+    const stick = parseFloat(getComputedStyle(next).top);
+    const target = stick + (window.innerHeight - stick) * 0.45;
+    window.scrollTo({ top: next.getBoundingClientRect().top + window.scrollY - target, behavior: "instant" });
+  });
+  await page.waitForTimeout(400);
+  const lines = await page.locator(FILES).evaluateAll((files) => {
+    const edge = files[1]!.getBoundingClientRect().top;
+    return [...files[0]!.querySelectorAll("[data-line]")].map((l) => ({
+      gap: edge - l.getBoundingClientRect().bottom,
+      opacity: Number(getComputedStyle(l).opacity),
+    }));
+  });
+  const clear = lines.filter((l) => l.gap >= 44);
+  const under = lines.filter((l) => l.gap <= 8);
+  expect(clear.length).toBeGreaterThanOrEqual(2); // heading and lead at least: no empty surface
+  for (const l of clear) expect(l.opacity).toBe(1);
+  for (const l of under) expect(l.opacity).toBe(0);
 });
 
 for (const mode of ["reduced motion", "stop animations"] as const) {

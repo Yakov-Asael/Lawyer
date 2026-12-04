@@ -51,16 +51,18 @@ function CourtFile({ area, index }: { area: PracticeArea; index: number }) {
           "grid min-h-[clamp(340px,44vh,420px)] gap-7 rounded-md rounded-ss-none p-[clamp(28px,4vw,52px)] pt-[52px] shadow-file",
           "tablet:pt-[clamp(28px,4vw,52px)] desk:grid-cols-[1.1fr_1fr] desk:items-start",
           tone.surface,
-          // A covered file keeps its surface and tab; its content fades (FileStack sets --covered).
-          "[&>*]:opacity-[calc(1-var(--covered,0))]",
         )}
       >
         <div>
-          <h3 id={headingId} className="type-h3-file font-bold">
+          {/* data-line: FileStack fades each line of a covered file as the next file reaches it (spec 06). */}
+          <h3 data-line id={headingId} className="type-h3-file font-bold">
             {area.headline}
           </h3>
-          <p className={cn("mt-3.5 max-w-[28em] type-lead", tone.lead)}>{area.lead}</p>
+          <p data-line className={cn("mt-3.5 max-w-[28em] type-lead", tone.lead)}>
+            {area.lead}
+          </p>
           <ButtonLink
+            data-line
             href={waLink(area.whatsappTopic)}
             variant={tone.cta}
             className="mt-[26px]"
@@ -73,6 +75,7 @@ function CourtFile({ area, index }: { area: PracticeArea; index: number }) {
           <ul>
             {area.services.map((service) => (
               <li
+                data-line
                 key={service}
                 className={cn(
                   "flex items-center gap-3 border-b py-2.5 text-[15px] tablet:py-[13px] tablet:text-[17px]",
@@ -84,7 +87,7 @@ function CourtFile({ area, index }: { area: PracticeArea; index: number }) {
               </li>
             ))}
           </ul>
-          {area.servicesNote && <p className={cn("mt-3 text-sm", tone.lead)}>{area.servicesNote}</p>}
+          {area.servicesNote && <p data-line className={cn("mt-3 text-sm", tone.lead)}>{area.servicesNote}</p>}
         </div>
       </div>
     </article>

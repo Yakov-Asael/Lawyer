@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clamp01, coverFade, fileStickTop, overlapRatio, readingProgress, remap, viewportProgress } from "./progress";
+import { clamp01, fileStickTop, lineFade, overlapRatio, readingProgress, remap, viewportProgress } from "./progress";
 
 describe("clamp01", () => {
   it("clamps to the unit range", () => {
@@ -74,12 +74,11 @@ describe("file stack cascade (spec 06)", () => {
     expect([0, 1, 2, 3, 4].map((i) => fileStickTop(i))).toEqual([128, 172, 216, 260, 304]);
   });
 
-  it("fades a covered file's content by 40% overlap, and snaps with motion off", () => {
-    expect(coverFade(0)).toBe(0);
-    expect(coverFade(0.2)).toBe(0.5);
-    expect(coverFade(0.4)).toBe(1);
-    expect(coverFade(0.9)).toBe(1);
-    expect(coverFade(0.1, false)).toBe(0);
-    expect(coverFade(0.3, false)).toBe(1);
+  it("keeps a line of a covered file visible until the next file's edge is 44px away, gone 8px before it", () => {
+    expect(lineFade(500)).toBe(1); // next file far below: fully visible, no empty surface
+    expect(lineFade(44)).toBe(1);
+    expect(lineFade(26)).toBe(0.5);
+    expect(lineFade(8)).toBe(0);
+    expect(lineFade(-120)).toBe(0); // under the next file: gone, nothing peeks beside its tab
   });
 });
