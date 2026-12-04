@@ -33,3 +33,6 @@ Year computed at build time. "המלצות" link hidden when there are no approv
 - [ ] No line of links starts with a separator at 390px.
 - [ ] Every icon link has an `aria-label`; all targets ≥44px.
 - [ ] Footer is fully visible above the contact dock when scrolled to the bottom on phones.
+
+## Implementation update (2026-12-04, owner choice B + C)
+- The identity line ends with " · 052-252-1127" as a tel: link; the dot and number wrap together.

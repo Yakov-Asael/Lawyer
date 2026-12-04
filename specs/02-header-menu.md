@@ -51,3 +51,7 @@ Burger: `aria-label="פתיחת תפריט"`, `aria-expanded`, `aria-controls`. 
 - [ ] At 390: only brand + burger; menu opens, focus lands on "תחומי עיסוק", Esc closes and refocuses the burger.
 - [ ] Tab cannot reach page content while the menu is open.
 - [ ] A menu link closes the menu and lands on the section.
+
+## Implementation update (2026-12-04, owner choice B + C)
+- From the `nav` breakpoint the header shows the number as text (`PhoneText`, tel: link) before the WhatsApp and call
+  icons. Same in the legal header.
