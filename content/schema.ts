@@ -212,6 +212,15 @@ export const Site = z
       tocLabel: copy,
       contactLabels: z.object({ phone: copy, email: copy, address: copy }),
     }),
+    /** Branded 404 page (spec 21): title card copy, the way home, and the section links offered instead. */
+    notFound: z.object({
+      metaTitle: copy,
+      kicker: copy,
+      title: copy,
+      body: copy,
+      homeLabel: copy,
+      linksLabel: copy,
+    }),
     /** Review submission form (spec 18). Error texts quote the limits in src/lib/review-form.ts (tested). */
     reviewForm: z.object({
       open: copy,

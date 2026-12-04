@@ -30,6 +30,7 @@ Visual values come from `design/tokens.md`. Data comes from `specs/content-contr
 | 18 | [Review submission](18-review-submission.md) | Draft |
 | 19 | [Admin: review moderation](19-admin.md) | Deferred |
 | 20 | [Press and cases page (phase 2)](20-press-and-cases.md) | Future |
+| 21 | [Not found (404)](21-not-found.md) | Draft |
 | - | [Content contract](content-contract.md) | Draft |
 
 ## Dependencies (approved 2026-10-02, free tiers only)
