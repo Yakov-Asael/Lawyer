@@ -14,6 +14,12 @@ test("visit and footer show the number as a tel: link, digits left-to-right", as
   }
 });
 
+test("footer number: a 44px tap area", async ({ page }) => {
+  await page.goto("/");
+  const box = (await page.getByRole("contentinfo").getByRole("link", { name: PHONE, exact: true }).boundingBox())!;
+  expect(box.height).toBeGreaterThanOrEqual(44);
+});
+
 test("wide screens: the header shows the number; phones: it is hidden there", async ({ page, isMobile }) => {
   await page.goto("/");
   const link = page.getByRole("banner").getByRole("link", { name: PHONE, exact: true });
@@ -39,9 +45,9 @@ test.describe("dock", () => {
     expect(await call.evaluate((a) => a.scrollWidth <= a.clientWidth)).toBe(true);
   });
 
-  test("under 360px it falls back to the word, without overflow", async ({ page, isMobile }) => {
+  for (const width of [320, 359]) test(`under 360px (${width}) it falls back to the word, without overflow`, async ({ page, isMobile }) => {
     test.skip(!isMobile, "the dock is for phones");
-    await page.setViewportSize({ width: 320, height: 640 });
+    await page.setViewportSize({ width, height: 640 });
     await page.goto("/");
     await page.evaluate(() => window.scrollTo(0, 1600));
     const call = page.getByRole("navigation", { name: "יצירת קשר מהירה" }).getByRole("link", { name: `חיוג ל-${PHONE}` });

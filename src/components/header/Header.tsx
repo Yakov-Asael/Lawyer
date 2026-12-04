@@ -1,5 +1,5 @@
 import { site } from "@content/data";
-import { ContactButtons, PhoneText } from "@/components/shared";
+import { ContactButtons, HEADER_PHONE_CLASS, PhoneText } from "@/components/shared";
 import { getApprovedReviews } from "@/lib/reviews";
 import { Brand } from "./Brand";
 import { MobileMenu } from "./MobileMenu";
@@ -24,7 +24,7 @@ export function Header() {
         ))}
       </nav>
       <div className="hidden items-center gap-4 nav:flex">
-        <PhoneText className="inline-flex min-h-11 items-center text-[15px] font-bold tracking-[0.03em] text-on-dark no-underline transition-colors duration-200 hover:text-brass" />
+        <PhoneText className={HEADER_PHONE_CLASS} />
         <ContactButtons tone="dark" size="compact" iconOnly />
       </div>
       <MobileMenu hasReviews={getApprovedReviews().length > 0} />

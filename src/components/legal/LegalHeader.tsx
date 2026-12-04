@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { site } from "@content/data";
 import { Brand } from "@/components/header/Brand";
-import { ContactButtons, PhoneText } from "@/components/shared";
+import { ContactButtons, HEADER_PHONE_CLASS, PhoneText } from "@/components/shared";
 
 /**
  * Slim header for the legal pages (spec 17): brand, a way back to the site, and the contact pair on wide screens
@@ -23,7 +23,7 @@ export function LegalHeader() {
           {site.legal.backLabel}
         </a>
         <div className="hidden items-center gap-4 nav:flex">
-          <PhoneText className="inline-flex min-h-11 items-center text-[15px] font-bold tracking-[0.03em] text-on-dark no-underline transition-colors duration-200 hover:text-brass" />
+          <PhoneText className={HEADER_PHONE_CLASS} />
           <ContactButtons tone="dark" size="compact" iconOnly />
         </div>
       </div>

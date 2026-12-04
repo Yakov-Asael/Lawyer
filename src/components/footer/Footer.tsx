@@ -39,10 +39,11 @@ export function Footer() {
         <p className="mt-4 font-serif text-[22px] font-bold text-ink">{office.name}</p>
         <p className="mt-1.5">
           {office.title} · {office.address}, {office.city}{" "}
-          {/* Separator and number wrap together, so no line ever starts or ends with a lone dot. */}
+          {/* Separator and number wrap together, so no line ever starts or ends with a lone dot. py-[13px] on the inline link
+              grows its tap area to 44px without changing the line height. */}
           <span className="whitespace-nowrap">
             ·{" "}
-            <PhoneText className="text-ink underline decoration-bark underline-offset-[5px] transition-colors hover:decoration-brass-deep" />
+            <PhoneText className="py-[13px] text-ink underline decoration-bark underline-offset-[5px] transition-colors hover:decoration-brass-deep" />
           </span>
         </p>
 

@@ -71,9 +71,9 @@ export function ContactDock() {
       </ButtonLink>
       <ButtonLink href={telLink()} variant="ghost" aria-label={callName} className="h-[50px] min-w-0 px-3 text-[15px]">
         <Phone strokeWidth={1.8} aria-hidden="true" />
-        {/* The number itself (owner, 2026-12-04); "חיוג" only where it cannot fit (under 360px). */}
+        {/* The number itself (owner, 2026-12-04); "חיוג" only where it cannot fit (under 360px; the two queries meet exactly). */}
         <span className="min-[360px]:hidden">{ui.callShort}</span>
-        <span dir="ltr" className="num max-[359px]:hidden">
+        <span dir="ltr" className="num max-[360px]:hidden">
           {office.phoneDisplay}
         </span>
       </ButtonLink>
