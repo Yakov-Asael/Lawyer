@@ -131,6 +131,7 @@ test("mid-scroll: the covered file keeps its lines until the next file reaches t
   const clear = lines.filter((l) => l.gap >= 44);
   const under = lines.filter((l) => l.gap <= 8);
   expect(clear.length).toBeGreaterThanOrEqual(2); // heading and lead at least: no empty surface
+  expect(under.length).toBeGreaterThan(0); // the "gone" check below must check something
   for (const l of clear) expect(l.opacity).toBe(1);
   for (const l of under) expect(l.opacity).toBe(0);
 });
@@ -200,4 +201,17 @@ test("screenshots", async ({ page }, info) => {
   await page.screenshot({ path: `test-results/screens/areas-head-${info.project.name}.png` });
   await arriveAt(page, 3);
   await page.screenshot({ path: `test-results/screens/areas-stack-${info.project.name}.png` });
+});
+
+test("a faded button of a covered file shows again on keyboard focus", async ({ page }) => {
+  await page.goto("/");
+  await arriveAt(page, 2);
+  const cta = page.locator(FILES).first().locator("a[data-line]");
+  expect(await cta.evaluate((el) => getComputedStyle(el).opacity)).toBe("0");
+  // Keyboard focus (focus-visible): focus the line before it, then Tab onto the button.
+  await cta.evaluate((el) => (el.previousElementSibling as HTMLElement).setAttribute("tabindex", "-1"));
+  await cta.evaluate((el) => (el.previousElementSibling as HTMLElement).focus());
+  await page.keyboard.press("Tab");
+  await expect(cta).toBeFocused();
+  expect(await cta.evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
 });

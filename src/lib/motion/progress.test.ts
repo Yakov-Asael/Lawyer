@@ -80,5 +80,9 @@ describe("file stack cascade (spec 06)", () => {
     expect(lineFade(26)).toBe(0.5);
     expect(lineFade(8)).toBe(0);
     expect(lineFade(-120)).toBe(0); // under the next file: gone, nothing peeks beside its tab
+    expect(lineFade(7.9)).toBe(0);
+    expect(lineFade(44.1)).toBe(1);
+    expect(lineFade(9)).toBeGreaterThan(0);
+    expect(lineFade(43)).toBeLessThan(1);
   });
 });

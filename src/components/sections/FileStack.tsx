@@ -41,8 +41,15 @@ export function FileStack({ className, children }: { className?: string; childre
     };
     update();
     const stop = onFrame(update);
+    // Line fades depend on each line's own position, so re-measure when the layout moves without a scroll (text size
+    // in the accessibility menu, a font swap, a width-only resize).
+    const resized = new ResizeObserver(() => {
+      lastY = Number.NaN;
+    });
+    files.forEach((f) => resized.observe(f));
     return () => {
       stop();
+      resized.disconnect();
       files.forEach((f) => (f.style.filter = ""));
       lines.flat().forEach((l) => (l.style.opacity = ""));
     };
