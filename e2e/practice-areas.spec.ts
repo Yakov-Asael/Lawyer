@@ -237,3 +237,14 @@ test("scrolling through the whole stack, no tab is ever covered", async ({ page 
   }
   expect(covered).toEqual([]);
 });
+
+test("files are not dimmed while nothing covers them (the release pad does not count)", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => {
+    const first = document.querySelector("#areas article[data-file]")!;
+    window.scrollTo({ top: first.getBoundingClientRect().top + window.scrollY - 400, behavior: "instant" });
+  });
+  await page.waitForTimeout(300);
+  const filters = await page.locator(FILES).evaluateAll((files) => files.map((f) => (f as HTMLElement).style.filter));
+  expect(filters).toEqual(Array(5).fill(""));
+});

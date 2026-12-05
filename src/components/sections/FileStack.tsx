@@ -54,7 +54,10 @@ export function FileStack({ className, children }: { className?: string; childre
         const next = files[i + 1];
         if (!next) return;
         const nextRect = next.getBoundingClientRect();
-        const overlap = overlapRatio(file.getBoundingClientRect(), nextRect);
+        // The file's own box, without the release pad (an invisible part of its sticky box).
+        const rect = file.getBoundingClientRect();
+        const pad = parseFloat(file.style.paddingBottom) || 0;
+        const overlap = overlapRatio({ bottom: rect.bottom - pad, height: rect.height - pad }, nextRect);
         file.style.filter = overlap > 0 ? `brightness(${1 - overlap * 0.25})` : "";
         for (const line of lines[i]!) {
           const opacity = lineFade(nextRect.top - line.getBoundingClientRect().bottom);
