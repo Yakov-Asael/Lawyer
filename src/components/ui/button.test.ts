@@ -20,3 +20,11 @@ describe("buttonVariants keeps the custom text-trim utility", () => {
     });
   }
 });
+
+describe("cn and text-trim", () => {
+  it("a later leading-* replaces text-trim, and real text conflicts still resolve", async () => {
+    const { cn } = await import("@/lib/utils");
+    expect(cn("text-trim", "leading-tight")).toBe("leading-tight");
+    expect(cn("text-trim text-ink", "text-stone")).toBe("text-trim text-stone");
+  });
+});
