@@ -196,6 +196,7 @@ export const siteContent = {
     prev: "ההמלצות הקודמות",
     next: "ההמלצות הבאות",
     readMore: "קראו עוד",
+    readMoreName: "קראו עוד: ההמלצה של {name}",
     readerTitle: "המלצה",
     close: "סגירה",
   },

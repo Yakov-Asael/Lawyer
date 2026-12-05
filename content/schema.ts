@@ -152,6 +152,8 @@ export const Site = z
       prev: copy,
       next: copy,
       readMore: copy,
+      /** Accessible name of each "read more" button: starts with readMore (label in name), `{name}` = the client. */
+      readMoreName: copy.refine((s) => s.includes("{name}"), "needs {name}"),
       /** Reader dialog (owner feedback): accessible title and close button. */
       readerTitle: copy,
       close: copy,
