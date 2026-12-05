@@ -187,9 +187,10 @@ test("screenshot of the empty state", async ({ page }, info) => {
 
 test("every read-more button has its own accessible name", async ({ page }) => {
   await page.goto("/");
-  const names = await page
-    .locator("#reviews button[aria-haspopup=dialog]", { hasText: "קראו עוד" })
-    .evaluateAll((els) => els.map((el) => el.getAttribute("aria-label")));
+  const buttons = page.locator("#reviews button[aria-haspopup=dialog]", { hasText: "קראו עוד" });
+  // The buttons appear only after the card measures its clamped quote on the client.
+  await expect(buttons.first()).toBeAttached();
+  const names = await buttons.evaluateAll((els) => els.map((el) => el.getAttribute("aria-label")));
   expect(names.length).toBeGreaterThan(1);
   expect(new Set(names).size).toBe(names.length);
 });
