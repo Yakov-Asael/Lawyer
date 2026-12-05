@@ -131,3 +131,12 @@ test("screenshots", async ({ page }, info) => {
   await page.waitForTimeout(400);
   await page.screenshot({ path: `test-results/screens/a11y-${info.project.name}.png` });
 });
+
+test("the accessibility button is the second tab stop, right after the skip link (audit #27)", async ({ page, isMobile }) => {
+  test.skip(isMobile, "keyboard flow on desktop");
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  await expect(page.locator(":focus")).toHaveText("דלג לתוכן");
+  await page.keyboard.press("Tab");
+  await expect(page.locator(":focus")).toHaveAttribute("aria-label", /נגישות/);
+});
