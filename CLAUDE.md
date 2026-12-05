@@ -103,6 +103,8 @@ Generic, templated, "default-looking" output is a failed result, not a done one.
 - **Two long-lived branches.** `integration` collects finished work; `main` is production. Every merge to `main` is a
   Netlify production deploy, and each one costs credits (15 of 300 a month on Free; the free month ran out after
   21 deploys in five days, 2026-11). Deploy previews are free.
+- Preview of `integration` (branch deploy, on since 2026-12-05): https://integration--yossi-shukrun.netlify.app.
+  Check a round there before the release. PR deploy previews are not built for PRs against `integration`.
 - Task PRs target `integration`. Branch from and rebase on `integration`. A 🟢 PR (all checks green, nothing
   sensitive) is merged there without asking.
 - **Release** = one PR from `integration` to `main`, opened when a round is done and the user approves it. Never merge
