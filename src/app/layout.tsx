@@ -13,6 +13,9 @@ import "./globals.css";
  * them: a failed fetch to Google Fonts broke a production build on Netlify (2026-11-28). Each family is two faces, a
  * Hebrew subset and a Latin one; the CSS stack lists Hebrew first, and the browser takes Latin glyphs from the next
  * face. Only the Latin face gets a metric-adjusted fallback, so that fallback never catches Latin text first.
+ * The Frank Ruhl Libre Latin face is trimmed to basic Latin, the middle dot, ©, ×, ₪ and general punctuation
+ * (44KB to 31KB, audit 2026-12-02 #23); headings only ever set digits and punctuation in it. e2e/fonts.spec.ts fails
+ * if serif text ever needs a character outside that set. To rebuild: fontTools.subset with those unicodes.
  */
 const frankRuhlHebrew = localFont({
   src: "./fonts/frank-ruhl-libre-hebrew.woff2",
@@ -81,11 +84,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {site.ui.skipLink}
         </a>
         <MotionProvider>
+          {/* Right after the skip link in the tab order, so a keyboard user reaches it at once (audit 2026-12-02 #27);
+              it is fixed-positioned, so its place on screen does not change. */}
+          <A11yMenu />
           {/* Each route group brings its own header and <main id="content"> (home: hero header; legal: slim). */}
           {children}
           <Footer />
           <ContactDock />
-          <A11yMenu />
         </MotionProvider>
       </body>
     </html>
