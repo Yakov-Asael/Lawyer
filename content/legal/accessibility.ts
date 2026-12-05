@@ -4,8 +4,9 @@ import { office } from "../site";
 
 /**
  * Accessibility statement (spec 16), drafted to the Equal Rights for Persons with Disabilities regulations
- * (service accessibility, 2013), section 35. Approved by Yossi on 2026-11-24.
- * The coordinator is the office itself until Yossi names someone else.
+ * (service accessibility, 2013), section 35. Approved by Yossi on 2026-11-24. The coordinator is named in the contact
+ * card (audit 2026-12-02 #28, Yakov's decision 2026-12-05). The "tested on Safari and with a screen reader" line
+ * stands only once Yakov has run those checks (audit #4); see the status table in docs/audit-2026-12-02.md.
  */
 export const accessibilityPage = {
   slug: "accessibility",
@@ -68,11 +69,10 @@ export const accessibilityPage = {
       heading: "פנייה בנושא נגישות",
       body: [
         "נתקלתם בבעיה, או שאתם צריכים את המידע באתר בדרך אחרת? פנו לרכז הנגישות של המשרד, ונחזור אליכם בהקדם.",
-        // Audit 2026-12-02 #28, added on Yakov's decision (2026-12-05): the statement names the coordinator.
-        `רכז הנגישות של המשרד: ${office.name}.`,
       ],
       contact: {
-        name: office.name,
+        // The card's heading names the coordinator (audit #28), so the name is not printed twice.
+        name: `רכז הנגישות: ${office.name}`,
         phoneDisplay: office.phoneDisplay,
         phoneE164: office.phoneE164,
         email: office.email,
