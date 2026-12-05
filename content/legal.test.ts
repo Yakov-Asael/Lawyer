@@ -23,6 +23,9 @@ describe("legal pages (specs 16, 17)", () => {
     expect(contact?.email).toBe(site.office.email);
     // Audit 2026-12-02 #28: the coordinator is named, not only "the office's coordinator".
     expect(contact?.name).toBe(`רכז הנגישות: ${site.office.name}`);
+    // Only browsers that were actually tested (Yakov, 2026-12-05: no Edge available).
+    expect(text).toContain("כרום, ספארי ופיירפוקס");
+    expect(text).not.toContain("אדג׳");
   });
 
   it("terms: the jurisdiction clause names the Haifa district (approved 2026-11-24)", () => {
