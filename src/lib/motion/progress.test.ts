@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clamp01, fileStickTop, lineFade, overlapRatio, readingProgress, remap, viewportProgress } from "./progress";
+import { clamp01, fileStickTop, lineFade, stackRelease, overlapRatio, readingProgress, remap, viewportProgress } from "./progress";
 
 describe("clamp01", () => {
   it("clamps to the unit range", () => {
@@ -84,5 +84,20 @@ describe("file stack cascade (spec 06)", () => {
     expect(lineFade(44.1)).toBe(1);
     expect(lineFade(9)).toBeGreaterThan(0);
     expect(lineFade(43)).toBeLessThan(1);
+  });
+});
+
+describe("stackRelease", () => {
+  it("pads every file but the last up to the last file's release point (measured 390px heights)", () => {
+    const tops = [128, 172, 216, 260, 304];
+    const { pads, spacer } = stackRelease(tops, [681, 589, 543, 540, 564]);
+    expect(pads).toEqual([59, 107, 109, 68, 0]);
+    expect(spacer).toBe(0);
+    pads.forEach((pad, i) => expect(tops[i]! + [681, 589, 543, 540, 564][i]! + pad).toBe(868));
+  });
+  it("gives the last file room below it when an earlier file is the tallest", () => {
+    const { pads, spacer } = stackRelease([128, 172], [900, 500]);
+    expect(pads).toEqual([0, 0]);
+    expect(spacer).toBe(356);
   });
 });

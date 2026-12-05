@@ -73,3 +73,9 @@ Each file is an `<article>` with its headline as `<h3>`; service lists are `<ul>
   (`data-line`: heading, lead, button, service rows, note) stays fully visible until the next file's edge is 44px
   away, then fades over 36px and is gone 8px before the edge (`lineFade`). Nothing peeks out beside the next file's
   narrower tab. Dimming unchanged. Replaces `--covered` / `coverFade`.
+
+## Implementation update (2026-12-05, owner)
+- The stack leaves as one binder. Files differ in height and the last one has nothing below it to stick against, so it
+  slid up over the earlier tabs before they let go. `stackRelease` gives every earlier file an invisible bottom pad (the
+  next file pulls itself up by the same amount, so the flow is unchanged) that moves its release to the last file's
+  arrival; a spacer adds room under the last file only when an earlier one is the tallest.

@@ -215,3 +215,25 @@ test("a faded button of a covered file shows again on keyboard focus", async ({ 
   await expect(cta).toBeFocused();
   expect(await cta.evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
 });
+
+// Owner, 2026-12-05: the last file slid up over the earlier tabs before the stack let go (files differ in height).
+// Now the stack leaves as one binder: through the whole scroll, every tab that has reached the stack stays visible.
+test("scrolling through the whole stack, no tab is ever covered", async ({ page }) => {
+  await page.goto("/");
+  const [top, height] = await page.locator("#areas").evaluate((e) => [e.getBoundingClientRect().top + window.scrollY, (e as HTMLElement).offsetHeight]);
+  const covered: number[] = [];
+  for (let y = top; y < top + height; y += 24) {
+    await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), y);
+    const lost = await page.locator(FILES).evaluateAll((files) => {
+      const tabs = files.map((f) => f.children[0]!.getBoundingClientRect());
+      return tabs.some((t, i) => {
+        if (t.top < 0 || t.bottom > window.innerHeight) return false;
+        if (!tabs.slice(i + 1).some((n) => n.top < t.top + 60)) return false; // nothing has reached it yet
+        const hit = document.elementFromPoint(t.left + t.width * 0.75, t.top + t.height / 2);
+        return !(hit && files[i]!.children[0]!.contains(hit));
+      });
+    });
+    if (lost) covered.push(Math.round(y - top));
+  }
+  expect(covered).toEqual([]);
+});
