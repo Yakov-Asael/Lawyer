@@ -10,7 +10,7 @@ import { office } from "../site";
 export const accessibilityPage = {
   slug: "accessibility",
   title: "הצהרת נגישות",
-  updatedAt: "2026-11-24",
+  updatedAt: "2026-12-05",
   approved: true,
   intro: `${office.name} רואה חשיבות בכך שכל אדם, כולל אנשים עם מוגבלות, יוכל לקרוא את המידע באתר וליצור קשר עם המשרד בקלות. הצהרה זו מתארת את הנגישות של האתר ואת הדרך לפנות אלינו בנושא.`,
   sections: [
@@ -68,6 +68,8 @@ export const accessibilityPage = {
       heading: "פנייה בנושא נגישות",
       body: [
         "נתקלתם בבעיה, או שאתם צריכים את המידע באתר בדרך אחרת? פנו לרכז הנגישות של המשרד, ונחזור אליכם בהקדם.",
+        // Audit 2026-12-02 #28, added on Yakov's decision (2026-12-05): the statement names the coordinator.
+        `רכז הנגישות של המשרד: ${office.name}.`,
       ],
       contact: {
         name: office.name,
