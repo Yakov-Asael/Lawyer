@@ -140,6 +140,9 @@ test.describe("slider (sample data)", () => {
 
     const more = long.getByRole("button", { name: "קראו עוד" });
     await expect(more).toHaveAttribute("aria-haspopup", "dialog");
+    // Starts with the visible text (label in name) and names the client, so buttons are told apart (audit #21).
+    const client = (await long.locator("figcaption").evaluate((el) => el.firstChild!.textContent!)).trim();
+    await expect(more).toHaveAccessibleName(`קראו עוד: ההמלצה של ${client}`);
     await more.click();
     const reader = page.getByRole("dialog", { name: "המלצה" });
     await expect(reader).toBeVisible();
@@ -180,4 +183,13 @@ test("screenshot of the empty state", async ({ page }, info) => {
   await page.locator("#reviews").scrollIntoViewIfNeeded();
   await page.waitForTimeout(1200);
   await page.locator("#reviews").screenshot({ path: `test-results/screens/reviews-empty-${info.project.name}.png` });
+});
+
+test("every read-more button has its own accessible name", async ({ page }) => {
+  await page.goto("/");
+  const names = await page
+    .locator("#reviews button[aria-haspopup=dialog]", { hasText: "קראו עוד" })
+    .evaluateAll((els) => els.map((el) => el.getAttribute("aria-label")));
+  expect(names.length).toBeGreaterThan(1);
+  expect(new Set(names).size).toBe(names.length);
 });

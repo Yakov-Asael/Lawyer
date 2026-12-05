@@ -63,6 +63,7 @@ test("each CTA opens WhatsApp with its own topic", async ({ page }) => {
     expect(url.origin + url.pathname).toBe("https://wa.me/972522521127");
     expect(url.searchParams.get("text")).toBe(`שלום עו״ד שוקרון כהן, אשמח להתייעץ בנושא ${area.topic}.`);
     await expect(cta).toHaveAttribute("target", "_blank");
+    await expect(cta.locator("svg")).toHaveCount(1); // the WhatsApp icon, like every other "צרו קשר" (audit #20)
   }
 });
 

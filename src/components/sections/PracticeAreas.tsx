@@ -1,4 +1,5 @@
 import { site, type PracticeArea } from "@content/data";
+import { WhatsAppIcon } from "@/components/icons";
 import { SectionHeading } from "@/components/shared";
 import { ButtonLink } from "@/components/ui/button";
 import { waLink, waName } from "@/lib/contact";
@@ -68,7 +69,9 @@ function CourtFile({ area, index }: { area: PracticeArea; index: number }) {
             className="mt-[26px]"
             aria-label={waName(area.ctaLabel)}
           >
-            {area.ctaLabel}
+            {/* Like every other "צרו קשר" button: the icon says where the tap goes (audit 2026-12-02 #20). */}
+            <WhatsAppIcon />
+            <span>{area.ctaLabel}</span>
           </ButtonLink>
         </div>
         <div>
