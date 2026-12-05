@@ -12,3 +12,11 @@ describe("buttonVariants", () => {
   });
 });
 
+
+describe("buttonVariants keeps the custom text-trim utility", () => {
+  for (const variant of ["brass", "ink", "ghost", "line"] as const) {
+    it(variant, () => {
+      expect(buttonVariants({ variant }).split(" ")).toContain("text-trim");
+    });
+  }
+});
