@@ -66,3 +66,21 @@ export const LINE_FADE_SPAN = 36;
 export function lineFade(gap: number): number {
   return clamp01((gap - LINE_FADE_END) / LINE_FADE_SPAN);
 }
+
+/**
+ * Makes the whole stack let go of the top at one moment, so it scrolls away as one binder with every tab in view
+ * (owner, 2026-12-05). A sticky file lets go when the stack's bottom reaches its stick top + its height; files differ
+ * in height, and the last file has nothing below it to stick against, so it used to slide up over the earlier tabs.
+ * Every file but the last gets an invisible bottom pad (cancelled by an equal negative margin, so the flow is
+ * unchanged) that moves its release to the common point; `spacer` is the room the last file needs below it when an
+ * earlier file is the tallest.
+ */
+export function stackRelease(tops: readonly number[], heights: readonly number[]): { pads: number[]; spacer: number } {
+  const ends = tops.map((t, i) => t + heights[i]!);
+  const release = Math.max(...ends);
+  const last = ends.length - 1;
+  return {
+    pads: ends.map((end, i) => (i === last ? 0 : Math.round(release - end))),
+    spacer: Math.max(0, Math.round(release - ends[last]!)),
+  };
+}

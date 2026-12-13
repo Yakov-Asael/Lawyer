@@ -398,7 +398,8 @@
   }
 }
 
-/* Optical centering for button labels on the Hebrew x-height (spec 01). */
+/* Optical centering for button labels on the Hebrew x-height (spec 01). On buttons, tablet:text-base comes later and
+   restores its own line-height from 600px up; the trim still applies at every width (approved 2026-12-05). */
 @utility text-trim {
   line-height: 1;
   text-box: trim-both ex alphabetic;

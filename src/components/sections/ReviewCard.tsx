@@ -37,6 +37,8 @@ export function ReviewCard({ review, onReadMore }: { review: Review; onReadMore:
         <button
           type="button"
           aria-haspopup="dialog"
+          // Several cards share the visible text; the name tells them apart (audit 2026-12-02 #21).
+          aria-label={labels.readMoreName.replace("{name}", review.clientName)}
           onClick={(e) => onReadMore(e.currentTarget)}
           className="self-start py-1 text-[15px] font-bold text-brass-deep hover:underline"
         >
