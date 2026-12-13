@@ -123,9 +123,11 @@ export function A11yMenu() {
         aria-controls={panelId}
         onClick={() => (open ? close() : setOpen(true))}
         className={cn(
-          "fixed start-4 bottom-[calc(86px+env(safe-area-inset-bottom))] z-[110] grid size-[52px] place-items-center rounded-full",
+          // Phones (owner choice C, 2026-12-05): 44px at the inline end (left), just above the dock, where Hebrew lines
+          // end ragged; at the start it sat over headings and line starts (audit 2026-12-02 #29). Desktop unchanged.
+          "fixed end-2 bottom-[calc(76px+env(safe-area-inset-bottom))] z-[110] grid size-11 place-items-center rounded-full",
           "border-2 border-ink bg-brass text-ink shadow-fab transition-transform duration-[350ms] ease-out hover:scale-[1.06]",
-          "desk:start-6 desk:bottom-6 [&_svg]:size-[26px]",
+          "[&_svg]:size-[22px] desk:end-auto desk:start-6 desk:bottom-6 desk:size-[52px] desk:[&_svg]:size-[26px]",
         )}
       >
         <AccessibilityIcon />
@@ -139,8 +141,8 @@ export function A11yMenu() {
         inert={!open}
         data-open={open ? "" : undefined}
         className={cn(
-          "fixed start-4 bottom-[calc(148px+env(safe-area-inset-bottom))] z-[111] max-h-[calc(100svh-180px)] w-[min(340px,calc(100vw-32px))] overflow-y-auto",
-          "rounded-[22px] border border-bark bg-paper p-5 text-ink shadow-panel desk:start-6 desk:bottom-[88px]",
+          "fixed end-2 bottom-[calc(132px+env(safe-area-inset-bottom))] z-[111] max-h-[calc(100svh-180px)] w-[min(340px,calc(100vw-32px))] overflow-y-auto",
+          "rounded-[22px] border border-bark bg-paper p-5 text-ink shadow-panel desk:end-auto desk:start-6 desk:bottom-[88px]",
           // Visibility flips at once on open (so the panel can take focus) and only after the fade on close.
           "invisible translate-y-3 opacity-0 [transition:opacity_.3s_var(--ease-out),transform_.35s_var(--ease-out),visibility_0s_linear_.3s]",
           "data-[open]:visible data-[open]:translate-y-0 data-[open]:opacity-100 data-[open]:[transition:opacity_.3s_var(--ease-out),transform_.35s_var(--ease-out),visibility_0s]",
