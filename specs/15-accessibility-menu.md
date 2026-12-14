@@ -6,7 +6,9 @@ IS 5568 compliance is achieved in the code itself, not by this menu.
 
 ## Layout
 - Floating 52px round button, `brass` with a 2px `ink` border, accessibility figure icon.
-  Position: inline-start (right). Phones: above the dock (`bottom: 86px + safe-area`). Desktop: `24px / 24px`.
+  Position, desktop: inline-start (right), `24px / 24px`, 52px. Phones (owner choice C, 2026-12-05; audit #29): 44px
+  at the inline end (left, 8px), just above the dock (`bottom: 76px + safe-area`), where Hebrew lines end ragged; the
+  panel opens above it on the same side. At the start it covered headings and line starts.
 - Panel above the button: `paper`, 22px radius, max width 340px, scrollable if short screen.
   Header "נגישות" + close. Text size row (− / value / +). A 2x3 grid of toggle tiles. Footer: "איפוס הגדרות" and a link
   to the accessibility statement.

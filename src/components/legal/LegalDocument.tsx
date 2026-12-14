@@ -8,6 +8,18 @@ import { LegalTitleCard } from "./LegalTitleCard";
 /** Stable in-page anchor of clause n (1-based); legal documents are cited by clause number. */
 export const clauseId = (n: number) => `clause-${n}`;
 
+/**
+ * Clause number as Hebrew reads it: the period sits on the digit's left (".1"). Only the digits are LTR-isolated;
+ * the period stays in the RTL flow, so it lands between the number and the heading.
+ */
+function ClauseNumber({ n, className }: { n: number; className?: string }) {
+  return (
+    <span className={className} data-clause-number>
+      <span className="num">{n}</span>.
+    </span>
+  );
+}
+
 function TocLinks({ page }: { page: LegalPage }) {
   return (
     <ol className="grid gap-0.5">
@@ -17,7 +29,7 @@ function TocLinks({ page }: { page: LegalPage }) {
             href={`#${clauseId(i + 1)}`}
             className="flex min-h-11 items-baseline gap-3 py-2 text-[15px] text-muted no-underline transition-colors hover:text-ink"
           >
-            <span className="num w-5 shrink-0 font-serif text-brass-deep">{i + 1}.</span>
+            <ClauseNumber n={i + 1} className="w-6 shrink-0 font-serif text-brass-deep" />
             {section.heading}
           </a>
         </li>
@@ -79,7 +91,7 @@ export function LegalDocument({ page }: { page: LegalPage }) {
                 className="border-t border-bark pt-8 pb-10 first:border-ink first:pt-6"
               >
                 <h2 id={`${clauseId(n)}-title`} className="flex items-baseline gap-4 font-serif text-[1.35rem] leading-[1.25] font-bold tablet:text-[1.7rem]">
-                  <span className="num shrink-0 text-brass-deep">{n}.</span>
+                  <ClauseNumber n={n} className="shrink-0 text-brass-deep" />
                   <span>{section.heading}</span>
                 </h2>
                 <div className="mt-4 grid max-w-[70ch] gap-4 text-[16px] leading-[1.75] text-ink tablet:text-[17px]">

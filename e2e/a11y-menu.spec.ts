@@ -27,8 +27,10 @@ test("opens with focus on close; Esc closes and returns focus to the button", as
 test("a click outside closes it", async ({ page }) => {
   await page.goto("/");
   await openMenu(page);
-  // The panel opens at the inline start (the right); click well clear of it, near the left edge.
-  await page.mouse.click(8, 300);
+  // Click well clear of the panel, near the edge on the other side (it opens left on phones, right on desktop).
+  const box = (await page.locator(PANEL).boundingBox())!;
+  const width = page.viewportSize()!.width;
+  await page.mouse.click(box.x > width / 2 ? 8 : width - 8, 300);
   await expect(page.locator(PANEL)).toBeHidden();
 });
 
@@ -139,4 +141,24 @@ test("the accessibility button is the second tab stop, right after the skip link
   await expect(page.locator(":focus")).toHaveText("דלג לתוכן");
   await page.keyboard.press("Tab");
   await expect(page.locator(":focus")).toHaveAttribute("aria-label", /נגישות/);
+});
+
+test("phones: a 44px button at the left, just above the dock; desktop: 52px at the right (audit #29)", async ({ page, isMobile }) => {
+  await page.goto("/");
+  await page.evaluate(() => window.scrollTo({ top: 1600, behavior: "instant" }));
+  const fab = (await page.locator(FAB).boundingBox())!;
+  const width = page.viewportSize()!.width;
+  if (isMobile) {
+    expect(Math.round(fab.width)).toBe(44);
+    expect(fab.x).toBeLessThan(width / 2);
+    await expect(page.locator("nav[data-shown]")).toBeVisible();
+    await page.waitForTimeout(600); // the dock slides in over 500ms
+    const dock = (await page.getByRole("navigation", { name: "יצירת קשר מהירה" }).boundingBox())!;
+    const gap = dock.y - (fab.y + fab.height);
+    expect(gap).toBeGreaterThanOrEqual(0);
+    expect(gap).toBeLessThanOrEqual(12);
+  } else {
+    expect(Math.round(fab.width)).toBe(52);
+    expect(fab.x).toBeGreaterThan(width / 2);
+  }
 });
