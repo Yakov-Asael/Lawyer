@@ -66,6 +66,32 @@ for (const { path, title } of LEGAL) {
       await expect(page.locator(".curtain")).toHaveCount(0);
     });
 
+    test("clause numbers read the Hebrew way: the period sits left of the digit", async ({ page, isMobile }) => {
+      await page.goto(path);
+      if (isMobile) await page.getByRole("navigation", { name: "תוכן העניינים" }).locator("summary").click();
+      const markers = page.locator("[data-clause-number]:visible");
+      expect(await markers.count()).toBeGreaterThan(3);
+      for (const marker of await markers.all()) {
+        const { digitLeft, periodRight } = await marker.evaluate((el) => {
+          // Box of the first character in the marker that matches, wherever it sits in the markup.
+          const boxOf = (match: RegExp) => {
+            const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+            for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+              const at = node.textContent!.search(match);
+              if (at < 0) continue;
+              const range = document.createRange();
+              range.setStart(node, at);
+              range.setEnd(node, at + 1);
+              return range.getBoundingClientRect();
+            }
+            throw new Error(`no ${match} in clause marker`);
+          };
+          return { digitLeft: boxOf(/\d/).left, periodRight: boxOf(/\./).right };
+        });
+        expect(periodRight).toBeLessThanOrEqual(digitLeft + 0.5);
+      }
+    });
+
     test("table of contents jumps to every clause", async ({ page, isMobile }) => {
       await page.goto(path);
       const nav = page.getByRole("navigation", { name: "תוכן העניינים" });
