@@ -6,7 +6,7 @@
 <title>מוקאפ: עמוד תחום ועמוד פסקי דין</title>
 <!--
   Mockup for spec 22 (practice-area pages) and the update of spec 20 (/cases).
-  Variants: ?v=a (title card + side rail), ?v=b (court file), ?v=c (editorial). Cases page: ?p=cases.
+  Approved direction: variant C (editorial), round 2 (2026-12-15). Cases page: ?p=cases.
   Copy is a draft for Yossi's review. Case cards are structure only: no text from the source document.
 -->
 <style>
@@ -43,6 +43,7 @@ main{padding:var(--inset);padding-block-end:calc(var(--inset) + 84px)}
 .hdr{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
 .brand svg{width:44px;height:44px;flex:none}
+.lbl{white-space:nowrap}
 .brand b{font-family:var(--serif);font-size:1.15rem;display:block;line-height:1.1}
 .brand small{font-size:13.5px;color:var(--on-dark-soft)}
 .hdr nav{display:none;gap:4px}
@@ -65,7 +66,9 @@ main{padding:var(--inset);padding-block-end:calc(var(--inset) + 84px)}
 .btn-icon{width:52px;padding:0}
 .btn-sm{min-height:44px;padding:0 18px;font-size:15px}
 .btn-sm.btn-icon{width:44px}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.cta-row{display:flex;flex-wrap:nowrap;gap:12px}
+/* phones: CTA pairs collapse to icons side by side; the accessible name stays on each link */
+@media (max-width:599px){.cta-row .btn{width:56px;min-height:56px;padding:0}.cta-row .btn svg{width:24px;height:24px}.cta-row .btn .lbl,.cta-row .btn .num{display:none}}
 
 /* breadcrumbs */
 .crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;font-size:14.5px;color:var(--on-dark-soft)}
@@ -115,55 +118,6 @@ main{padding:var(--inset);padding-block-end:calc(var(--inset) + 84px)}
 .dock .btn{min-height:48px}
 @media (min-width:900px){.dock{display:none}}
 
-/* ---------- Variant A: title card + sticky side rail ---------- */
-.va .title{padding-block:4px var(--section)}
-.va .title h1{font-size:clamp(2.4rem,5.4vw,4.8rem);line-height:1.02;margin-block:26px 18px;max-width:16ch}
-.va .title h1 em{font-style:normal;color:var(--brass)}
-.va .title .lead{color:var(--on-dark-soft);max-width:52ch;margin-block-end:30px}
-.va .body{display:grid;gap:clamp(36px,5vw,72px);padding-block:var(--section)}
-@media (min-width:980px){.va .body{grid-template-columns:minmax(0,1fr) 340px;align-items:start}}
-.va .col{display:grid;gap:clamp(48px,6vw,84px);min-width:0}
-.va .col section{display:grid;gap:22px}
-.va .rail{position:sticky;top:20px;display:grid;gap:16px}
-.va .who{background:var(--paper);border-radius:var(--r-md);padding:22px;box-shadow:var(--shadow-file);display:grid;gap:14px}
-.va .who .me{display:flex;gap:14px;align-items:center}
-.va .who img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 25%;flex:none}
-.va .who b{font-family:var(--serif);font-size:1.2rem;display:block;line-height:1.2}
-.va .who small{color:var(--muted);font-size:14.5px}
-.va .who p{color:var(--muted);font-size:15.5px}
-.va .who .btn{width:100%}
-.va .toc{display:none}
-@media (min-width:980px){.va .toc{display:grid;gap:2px;padding:8px 22px}.va .toc a{min-height:40px;display:flex;align-items:center;text-decoration:none;color:var(--muted);font-weight:600;font-size:15px}.va .toc a:first-child{color:var(--ink)}}
-@media (max-width:979px){.va .rail{position:static}.va .rail .who{display:none}}
-
-/* ---------- Variant B: court file ---------- */
-.vb .title{padding-block:4px clamp(40px,5vw,72px)}
-.vb .split{margin-block-start:40px;display:grid;gap:36px;align-items:end}
-@media (min-width:980px){.vb .split{grid-template-columns:1.05fr .95fr;gap:56px}}
-.vb h1{font-size:clamp(2.3rem,5vw,4.4rem);line-height:1.03;margin-block:24px 16px}
-.vb h1 em{font-style:normal;color:var(--brass)}
-.vb .title .lead{color:var(--on-dark-soft);max-width:46ch;margin-block-end:28px}
-.vb .file{position:relative;margin-block-start:34px;align-self:end}
-.vb .file .tab{position:absolute;bottom:100%;inset-inline-start:28px;background:var(--paper);color:var(--ink);font-weight:700;font-size:14.5px;padding:8px 22px 6px;border-radius:14px 14px 0 0}
-.vb .file .sheet{background:var(--paper);color:var(--ink);border-radius:var(--r-md);padding:26px 28px 14px;box-shadow:0 30px 60px -30px rgb(0 0 0 / .7)}
-.vb .file .sheet h2{font-size:1.35rem;margin-block-end:6px}
-.vb .file .svc li{font-size:1.05rem;padding-block:12px}
-.vb .file .svc li:last-child{border:0}
-.vb .band{padding-block:var(--section)}
-.vb .band h2{margin-block-end:30px}
-.vb .steps-h{display:grid;gap:18px;list-style:none;margin:0;padding:0;counter-reset:s}
-@media (min-width:900px){.vb .steps-h{grid-template-columns:repeat(3,1fr);gap:0}.vb .steps-h li+li{border-inline-start:1px solid var(--bark)}}
-.vb .steps-h li{counter-increment:s;padding:6px clamp(0px,2.4vw,32px) 6px 0;display:grid;gap:8px}
-@media (min-width:900px){.vb .steps-h li{padding-inline:32px}.vb .steps-h li:first-child{padding-inline-start:0}}
-.vb .steps-h li::before{content:counter(s);font-family:var(--serif);font-size:3.2rem;line-height:1;color:var(--brass-deep);font-weight:700}
-.vb .steps-h b{font-family:var(--serif);font-size:1.3rem}
-.vb .steps-h p{color:var(--muted)}
-.vb .two{display:grid;gap:40px}
-@media (min-width:980px){.vb .two{grid-template-columns:.8fr 1.2fr;gap:72px}}
-.vb .two .side{display:grid;gap:18px;align-content:start}
-.vb .two .side p{color:var(--muted)}
-.vb .paper{background:var(--paper);border-radius:var(--r-lg);padding:var(--section) 0}
-
 /* ---------- Variant C: editorial reading page ---------- */
 .vc .head{padding-block:12px clamp(40px,6vw,80px)}
 .vc .hdr-light .brand small{color:var(--muted)}
@@ -178,13 +132,24 @@ main{padding:var(--inset);padding-block-end:calc(var(--inset) + 84px)}
 .vc .by small{color:var(--muted);font-size:14.5px}
 .vc .lead{color:var(--muted);max-width:56ch;margin-block-end:28px}
 .vc .side{display:none}
-@media (min-width:1000px){.vc .side{display:block;position:sticky;top:24px;align-self:start;padding-block-start:110px}.vc .side h2{font-family:var(--sans);font-size:14.5px;font-weight:700;color:var(--muted);margin-block-end:10px}.vc .side ul{list-style:none;margin:0;padding:0;display:grid;border-inline-start:1px solid var(--bark)}.vc .side a{display:flex;align-items:center;min-height:44px;padding-inline-start:16px;margin-inline-start:-1px;border-inline-start:2px solid transparent;text-decoration:none;color:var(--muted);font-weight:600}.vc .side a[aria-current]{border-color:var(--brass-deep);color:var(--ink)}}
+@media (min-width:1000px){.vc .side{display:block;position:sticky;top:24px;align-self:start}.vc .side h2{font-family:var(--sans);font-size:14.5px;font-weight:700;color:var(--muted);margin-block-end:10px}.vc .side ul{list-style:none;margin:0;padding:0;display:grid;border-inline-start:1px solid var(--bark)}.vc .side a{display:flex;align-items:center;min-height:44px;padding-inline-start:16px;margin-inline-start:-1px;border-inline-start:2px solid transparent;text-decoration:none;color:var(--muted);font-weight:600}.vc .side a[aria-current]{border-color:var(--brass-deep);color:var(--ink)}}
 .vc .read{max-width:72ch;display:grid;gap:clamp(48px,6vw,80px);padding-block:clamp(32px,4vw,56px) var(--section)}
 .vc .read section{display:grid;gap:20px}
 .vc .read section>p{color:var(--muted)}
 .vc .pull{border-block:1px solid var(--bark);padding-block:28px;font-family:var(--serif);font-size:clamp(1.4rem,2.2vw,1.9rem);line-height:1.35}
 .vc .areas-nav{margin-block-start:8px}
 @media (min-width:1000px){.vc .m-areas{display:none}}
+
+.vc .hero{display:grid;justify-items:center;text-align:center;padding-block:clamp(28px,4vw,56px) clamp(24px,3vw,40px);border-block-end:1px solid var(--bark);margin-block-end:8px}
+.vc .hero .crumbs ol{justify-content:center}
+.vc .hero h1{margin-inline:auto}
+.vc .hero .lead{margin-inline:auto}
+.vc .hero .by{text-align:start}
+.vc .hero .cta-row{justify-content:center}
+@media (min-width:1000px){.vc .side{padding-block-start:clamp(32px,4vw,56px)}}
+.vc .cases{grid-template-columns:1fr}
+@media (min-width:700px){.vc .cases{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+.vc .more{font-weight:700;color:var(--brass-deep);text-underline-offset:4px;justify-self:start}
 
 /* ---------- Cases page ---------- */
 .cs .title{padding-block:4px clamp(48px,6vw,88px)}
@@ -240,19 +205,19 @@ main{padding:var(--inset);padding-block-end:calc(var(--inset) + 84px)}
   <header class="hdr">
     <a class="brand" href="#"><svg aria-hidden="true"><use href="#i-seal"/></svg><span><b>עו״ד יוסי שוקרון כהן</b><small>עורך דין ונוטריון, חדרה</small></span></a>
     <nav aria-label="ראשי"><a href="#">תחומי עיסוק</a><a href="#">אודות</a><a href="#">פסקי דין</a><a href="#">שאלות נפוצות</a><a href="#">הגעה למשרד</a></nav>
-    <div class="acts"><a class="btn btn-brass btn-sm" href="#"><svg><use href="#i-wa"/></svg>וואטסאפ</a><a class="btn btn-ghost btn-sm btn-icon" href="#" aria-label="חיוג ל-052-252-1127"><svg><use href="#i-tel"/></svg></a></div>
+    <div class="acts"><a class="btn btn-brass btn-sm" href="#" aria-label="צרו קשר בוואטסאפ"><svg><use href="#i-wa"/></svg><span class="lbl">צרו קשר</span></a><a class="btn btn-ghost btn-sm btn-icon" href="#" aria-label="חיוג ל-052-252-1127"><svg><use href="#i-tel"/></svg></a></div>
   </header>
 </template>
 
 <template id="dock">
-  <div class="dock"><a class="btn btn-brass" href="#"><svg><use href="#i-wa"/></svg>וואטסאפ על דיני משפחה</a><a class="btn btn-ghost btn-icon" href="#" aria-label="חיוג ל-052-252-1127"><svg><use href="#i-tel"/></svg></a></div>
+  <div class="dock"><a class="btn btn-brass" href="#" aria-label="צרו קשר בוואטסאפ"><svg><use href="#i-wa"/></svg><span class="lbl">צרו קשר</span></a><a class="btn btn-ghost btn-icon" href="#" aria-label="חיוג ל-052-252-1127"><svg><use href="#i-tel"/></svg></a></div>
 </template>
 
 <template id="final">
   <section class="card-dark ruled on-dark final"><div class="wrap">
     <h2>בואו נדבר<br><em>על מה שקרה.</em></h2>
     <p>הודעה אחת בוואטסאפ או שיחת טלפון, ועו״ד שוקרון כהן יחזור אליכם.</p>
-    <div class="cta-row"><a class="btn btn-brass" href="#"><svg><use href="#i-wa"/></svg>וואטסאפ על דיני משפחה</a><a class="btn btn-ghost" href="#"><svg><use href="#i-tel"/></svg><span class="num">052-252-1127</span></a></div>
+    <div class="cta-row"><a class="btn btn-brass" href="#" aria-label="צרו קשר בוואטסאפ"><svg><use href="#i-wa"/></svg><span class="lbl">צרו קשר</span></a><a class="btn btn-ghost btn-tel" href="#" aria-label="חיוג ל-052-252-1127"><svg><use href="#i-tel"/></svg><span class="num">052-252-1127</span></a></div>
   </div></section>
   <footer class="foot">הרברט סמואל 27, חדרה · <span class="num">052-252-1127</span> · תקנון · פרטיות · נגישות</footer>
 </template>
@@ -284,73 +249,6 @@ main{padding:var(--inset);padding-block-end:calc(var(--inset) + 84px)}
   <a class="related" href="?p=cases"><span><b>פסקי דין נבחרים בדיני משפחה וירושה</b><p>תיקים שהמשרד ייצג בהם. מופיע רק כשיש תיקים מאושרים לפרסום.</p></span><span class="arrow"><svg><use href="#i-arrow"/></svg></span></a>
 </template>
 
-<!-- ===================== Variant A ===================== -->
-<div id="va" class="va" hidden>
-<main>
-  <section class="card-dark on-dark ruled title"><div class="wrap">
-    <div data-slot="hdr"></div>
-    <nav class="crumbs" aria-label="פירורי לחם"><ol><li><a href="#">ראשי</a></li><li><a href="#">תחומי עיסוק</a></li><li aria-current="page">דיני משפחה וירושה</li></ol></nav>
-    <h1>עורך דין לדיני משפחה וירושה <em>בחדרה</em></h1>
-    <p class="lead">כשהמשפחה משתנה, ההחלטות של היום נשארות לשנים. גירושין, ירושות, הסכמי ממון וייפוי כוח מתמשך, בטיפול אישי של עו״ד יוסי שוקרון כהן.</p>
-    <div class="cta-row"><a class="btn btn-brass" href="#"><svg><use href="#i-wa"/></svg>וואטסאפ על דיני משפחה</a><a class="btn btn-ghost" href="#"><svg><use href="#i-tel"/></svg><span class="num">052-252-1127</span></a></div>
-  </div></section>
-
-  <div class="wrap body">
-    <div class="col">
-      <section id="a-svc"><h2 class="h2">במה אפשר לעזור</h2><div data-slot="svcs"></div></section>
-      <section id="a-how"><h2 class="h2">איך זה עובד</h2><div data-slot="steps"></div></section>
-      <section id="a-faq"><h2 class="h2">שאלות נפוצות על דיני משפחה</h2><div data-slot="faqs"></div></section>
-      <section><div data-slot="related"></div></section>
-      <section><h2 class="h2" style="font-size:1.4rem">תחומים נוספים</h2><nav class="areas-nav" aria-label="תחומי עיסוק"><a href="#" aria-current="page">דיני משפחה וירושה</a><a href="#">מקרקעין ונדל״ן</a><a href="#">נזיקין וביטוח</a><a href="#">משפט אזרחי ומסחרי</a><a href="#">נוטריון</a></nav></section>
-    </div>
-    <aside class="rail" aria-label="יצירת קשר">
-      <div class="who">
-        <div class="me"><img src="../assets/yossi-shukrun-cohen-portrait.webp" alt=""><span><b>עו״ד יוסי שוקרון כהן</b><small>עורך דין משנת <span class="num">2003</span>, נוטריון משנת <span class="num">2015</span></small></span></div>
-        <p>מדברים ישירות איתו, מהשיחה הראשונה ועד סוף הטיפול.</p>
-        <a class="btn btn-ink" href="#"><svg><use href="#i-wa"/></svg>וואטסאפ</a>
-        <a class="btn btn-line" href="#"><svg><use href="#i-tel"/></svg><span class="num">052-252-1127</span></a>
-      </div>
-      <nav class="toc" aria-label="בעמוד הזה"><a href="#a-svc">במה אפשר לעזור</a><a href="#a-how">איך זה עובד</a><a href="#a-faq">שאלות נפוצות</a></nav>
-    </aside>
-  </div>
-  <div data-slot="final"></div>
-</main>
-</div>
-
-<!-- ===================== Variant B ===================== -->
-<div id="vb" class="vb" hidden>
-<main>
-  <section class="card-dark on-dark ruled title"><div class="wrap">
-    <div data-slot="hdr"></div>
-    <div class="split">
-      <div>
-        <nav class="crumbs" aria-label="פירורי לחם"><ol><li><a href="#">ראשי</a></li><li><a href="#">תחומי עיסוק</a></li><li aria-current="page">דיני משפחה וירושה</li></ol></nav>
-        <h1>דיני משפחה וירושה <em>בחדרה</em></h1>
-        <p class="lead">כשהמשפחה משתנה, ההחלטות של היום נשארות לשנים. טיפול אישי של עו״ד יוסי שוקרון כהן, מהשיחה הראשונה ועד סוף ההליך.</p>
-        <div class="cta-row"><a class="btn btn-brass" href="#"><svg><use href="#i-wa"/></svg>וואטסאפ על דיני משפחה</a><a class="btn btn-ghost" href="#"><svg><use href="#i-tel"/></svg><span class="num">052-252-1127</span></a></div>
-      </div>
-      <div class="file"><span class="tab">דיני משפחה וירושה</span><div class="sheet"><h2>במה אפשר לעזור</h2><div data-slot="svcs"></div></div></div>
-    </div>
-  </div></section>
-
-  <div class="wrap band"><h2 class="h2">איך זה עובד</h2>
-    <ol class="steps-h">
-      <li><b>כותבים או מתקשרים</b><p>כמה משפטים על מה שקרה מספיקים. בשיחה קצרה תדעו מה הצעד הבא.</p></li>
-      <li><b>נפגשים במשרד</b><p>פגישה אישית בתיאום מראש, בהרברט סמואל 27 בחדרה.</p></li>
-      <li><b>ליווי עד סוף הטיפול</b><p>אותו עורך דין לאורך כל הדרך, עם עדכונים ותשובות ישירות.</p></li>
-    </ol>
-  </div>
-
-  <section class="paper"><div class="wrap two">
-    <div class="side"><h2 class="h2">שאלות נפוצות על דיני משפחה</h2><p>לא מצאתם תשובה? אפשר לשאול בוואטסאפ או בטלפון.</p><div data-slot="related"></div></div>
-    <div data-slot="faqs"></div>
-  </div></section>
-
-  <div class="wrap band" style="padding-block:40px"><nav class="areas-nav" aria-label="תחומי עיסוק"><a href="#" aria-current="page">דיני משפחה וירושה</a><a href="#">מקרקעין ונדל״ן</a><a href="#">נזיקין וביטוח</a><a href="#">משפט אזרחי ומסחרי</a><a href="#">נוטריון</a></nav></div>
-  <div data-slot="final"></div>
-</main>
-</div>
-
 <!-- ===================== Variant C ===================== -->
 <div id="vc" class="vc light" hidden>
 <main>
@@ -358,22 +256,29 @@ main{padding:var(--inset);padding-block-end:calc(var(--inset) + 84px)}
     <header class="hdr hdr-light">
       <a class="brand" href="#"><svg aria-hidden="true"><use href="#i-seal"/></svg><span><b>עו״ד יוסי שוקרון כהן</b><small>עורך דין ונוטריון, חדרה</small></span></a>
       <nav aria-label="ראשי"><a href="#">תחומי עיסוק</a><a href="#">אודות</a><a href="#">פסקי דין</a><a href="#">שאלות נפוצות</a><a href="#">הגעה למשרד</a></nav>
-      <div class="acts"><a class="btn btn-ink btn-sm" href="#"><svg><use href="#i-wa"/></svg>וואטסאפ</a><a class="btn btn-line btn-sm btn-icon" href="#" aria-label="חיוג ל-052-252-1127"><svg><use href="#i-tel"/></svg></a></div>
+      <div class="acts"><a class="btn btn-ink btn-sm" href="#" aria-label="צרו קשר בוואטסאפ"><svg><use href="#i-wa"/></svg><span class="lbl">צרו קשר</span></a><a class="btn btn-line btn-sm btn-icon" href="#" aria-label="חיוג ל-052-252-1127"><svg><use href="#i-tel"/></svg></a></div>
     </header>
-    <div class="grid">
-      <aside class="side"><h2>תחומי עיסוק</h2><ul><li><a href="#" aria-current="page">דיני משפחה וירושה</a></li><li><a href="#">מקרקעין ונדל״ן</a></li><li><a href="#">נזיקין וביטוח</a></li><li><a href="#">משפט אזרחי ומסחרי</a></li><li><a href="#">נוטריון</a></li></ul></aside>
-      <div>
-        <nav class="crumbs" aria-label="פירורי לחם" style="margin-block-start:28px"><ol><li><a href="#">ראשי</a></li><li><a href="#">תחומי עיסוק</a></li><li aria-current="page">דיני משפחה וירושה</li></ol></nav>
+    <div class="hero">
+        <nav class="crumbs" aria-label="פירורי לחם" ><ol><li><a href="#">ראשי</a></li><li><a href="#">תחומי עיסוק</a></li><li aria-current="page">דיני משפחה וירושה</li></ol></nav>
         <h1>דיני משפחה וירושה <em>בחדרה</em></h1>
         <div class="by"><img src="../assets/yossi-shukrun-cohen-portrait.webp" alt=""><span><b>עו״ד יוסי שוקרון כהן</b><small>מטפל בכל תיק באופן אישי · <span class="num">23</span> שנות ניסיון</small></span></div>
         <p class="lead">כשהמשפחה משתנה, ההחלטות של היום נשארות לשנים. גירושין, ירושות, הסכמי ממון וייפוי כוח מתמשך.</p>
-        <div class="cta-row"><a class="btn btn-ink" href="#"><svg><use href="#i-wa"/></svg>וואטסאפ על דיני משפחה</a><a class="btn btn-line" href="#"><svg><use href="#i-tel"/></svg><span class="num">052-252-1127</span></a></div>
+        <div class="cta-row"><a class="btn btn-ink" href="#" aria-label="צרו קשר בוואטסאפ"><svg><use href="#i-wa"/></svg><span class="lbl">צרו קשר</span></a><a class="btn btn-line btn-tel" href="#" aria-label="חיוג ל-052-252-1127"><svg><use href="#i-tel"/></svg><span class="num">052-252-1127</span></a></div>
+    </div>
+    <div class="grid">
+      <aside class="side"><h2>תחומי עיסוק</h2><ul><li><a href="#" aria-current="page">דיני משפחה וירושה</a></li><li><a href="#">מקרקעין ונדל״ן</a></li><li><a href="#">נזיקין וביטוח</a></li><li><a href="#">משפט אזרחי ומסחרי</a></li><li><a href="#">נוטריון</a></li></ul></aside>
+      <div>
         <div class="read">
           <section><h2 class="h2">במה אפשר לעזור</h2><div data-slot="svcs"></div></section>
           <p class="pull">לא בכל מחלוקת חייבים להגיע לבית המשפט. לעיתים הדרך הנכונה היא פתרון מוסכם, במשא ומתן או בגישור.</p>
           <section><h2 class="h2">איך זה עובד</h2><div data-slot="steps"></div></section>
+          <section><h2 class="h2">פסקי דין בדיני משפחה וירושה</h2><p>מופיע רק כשיש בתחום תיקים שאושרו לפרסום. תוצאה בתיק אחד אינה מבטיחה תוצאה דומה.</p>
+            <div class="cases">
+              <article class="case"><div class="meta"><span>[עיר]</span><span>[ערכאה]</span><span class="num">[שנה]</span></div><h3><span class="ph">[כותרת התיק]</span></h3><p class="out"><span class="ph">[התוצאה במשפט אחד]</span></p></article>
+              <article class="case"><div class="meta"><span>[עיר]</span><span>[ערכאה]</span><span class="num">[שנה]</span></div><h3><span class="ph">[כותרת התיק]</span></h3><p class="out"><span class="ph">[התוצאה במשפט אחד]</span></p></article>
+            </div>
+            <a class="more" href="?p=cases">לכל פסקי הדין</a></section>
           <section><h2 class="h2">שאלות נפוצות על דיני משפחה</h2><div data-slot="faqs"></div></section>
-          <div data-slot="related"></div>
           <nav class="areas-nav m-areas" aria-label="תחומי עיסוק"><a href="#" aria-current="page">דיני משפחה וירושה</a><a href="#">מקרקעין ונדל״ן</a><a href="#">נזיקין וביטוח</a><a href="#">משפט אזרחי ומסחרי</a><a href="#">נוטריון</a></nav>
         </div>
       </div>
@@ -433,12 +338,11 @@ main{padding:var(--inset);padding-block-end:calc(var(--inset) + 84px)}
 <script>
 (() => {
   const q = new URLSearchParams(location.search);
-  const id = q.get('p') === 'cases' ? 'cs' : ({a:'va',b:'vb',c:'vc'})[q.get('v')] || 'va';
+  const id = q.get('p') === 'cases' ? 'cs' : 'vc';
   const root = document.getElementById(id);
   root.hidden = false;
   root.querySelectorAll('[data-slot]').forEach(s => s.replaceWith(document.getElementById(s.dataset.slot).content.cloneNode(true)));
   document.body.append(document.getElementById('dock').content.cloneNode(true));
-  if (id === 'cs') document.querySelectorAll('.dock .btn-brass, .final .btn-brass').forEach(b => b.lastChild.textContent = 'וואטסאפ');
   document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === c))));
 })();
 </script>
