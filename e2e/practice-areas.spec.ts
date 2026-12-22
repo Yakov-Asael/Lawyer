@@ -207,7 +207,7 @@ test("screenshots", async ({ page }, info) => {
 test("a faded button of a covered file shows again on keyboard focus", async ({ page }) => {
   await page.goto("/");
   await arriveAt(page, 2);
-  const cta = page.locator(FILES).first().locator("a[data-line]");
+  const cta = page.locator(FILES).first().locator('a[data-line][href*="wa.me"]');
   expect(await cta.evaluate((el) => getComputedStyle(el).opacity)).toBe("0");
   // Keyboard focus (focus-visible): focus the line before it, then Tab onto the button.
   await cta.evaluate((el) => (el.previousElementSibling as HTMLElement).setAttribute("tabindex", "-1"));

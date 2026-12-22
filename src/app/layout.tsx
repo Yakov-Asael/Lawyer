@@ -5,6 +5,7 @@ import { A11yMenu } from "@/components/a11y/A11yMenu";
 import { ContactDock } from "@/components/dock/ContactDock";
 import { Footer } from "@/components/footer/Footer";
 import { MotionBoot, MotionProvider } from "@/components/motion";
+import { baseOpenGraph } from "@/lib/metadata";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
@@ -58,12 +59,7 @@ export const metadata: Metadata = {
   description: seo.description,
   applicationName: office.name,
   formatDetection: { telephone: false, email: false, address: false },
-  openGraph: {
-    type: "website",
-    locale: "he_IL",
-    siteName: office.name,
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: seo.ogImageAlt }],
-  },
+  openGraph: baseOpenGraph,
   twitter: { card: "summary_large_image", images: [{ url: "/og.png", alt: seo.ogImageAlt }] },
 };
 

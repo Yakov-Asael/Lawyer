@@ -1,4 +1,5 @@
-import type { PracticeArea, PracticeAreaId, Site } from "./schema";
+import { practicePagesContent } from "./practice-pages";
+import type { PracticeArea, PracticeAreaId, PracticePage, Site } from "./schema";
 import { siteContent } from "./site";
 
 /**
@@ -22,4 +23,20 @@ export function practiceArea(id: PracticeAreaId): PracticeArea {
   const area = site.practiceAreas.find((a) => a.id === id);
   if (!area) throw new Error(`Unknown practice area: ${id}`);
   return area;
+}
+
+/** Every practice-area page, drafts included (validated in ./index.ts like the rest). */
+export const practicePages = practicePagesContent as unknown as readonly PracticePage[];
+
+/**
+ * The practice-area pages a build publishes (spec 22): all of them on previews, only approved ones in production.
+ * Routes, the sitemap and every link to a page read this list, so an unapproved page leaves no trace in production.
+ */
+export function publishedPracticePages(pages: readonly PracticePage[], production: boolean): PracticePage[] {
+  return pages.filter((page) => !production || page.approved);
+}
+
+/** This build's published page for an area, if any. */
+export function practicePageFor(id: PracticeAreaId): PracticePage | undefined {
+  return publishedPracticePages(practicePages, isProductionBuild).find((page) => page.id === id);
 }
