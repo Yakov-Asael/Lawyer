@@ -8,7 +8,7 @@
 | 2 | להחליף את המייל `shukruny@smile.net.il` | יוסי מחליט, יעקב מקים | בקשה של יוסי. אפשרויות: Gmail רגיל (חינם), או מייל על הדומיין (`office@yossi-shukrun.com`) דרך ספק בתשלום או הפניית מייל חינמית לתיבה קיימת. 🔴 החלטה על עלות. אחרי ההחלפה: לעדכן `content/site.ts`, הפרופיל בגוגל ודפי זהב |
 | 3 | תיקון הכתובת ב-B144 (29 ל-27) | יוסי | ראה `docs/google-business-profile.md` סעיף 8 |
 | 4 | קמפיין Google Ads | החלטת יוסי | נדחה. דורש תקציב, נוסח מודעות לפי כללי הלשכה, מעקב המרות והודעת עוגיות ופרטיות לפני השקה |
-| 5 | **לחזור ל-Netlify Free** לפני החידוש ב-24.12 | יעקב | שודרג ל-Personal ב-29.11 כי נגמרו הקרדיטים. משיטת העבודה החדשה (integration, ושחרור ל-main בקבוצות) Free מספיק. Netlify > Team > Usage & billing > Change plan. אחרי החזרה: לוודא שתג "Powered by Netlify" עדיין כבוי (Project configuration > General) |
+| 5 | ~~לחזור ל-Netlify Free~~ **בוצע 2026-12-20** | יעקב | יעקב העביר ל-Free ב-20.12 (נכנס לתוקף למחרת). נבדק ב-22.12: באתר החי אין סקריפט תג Netlify ואין iframe, וכפתור הוואטסאפ בפס בטלפון מקבל את הלחיצה. מעכשיו: 15 קרדיטים לכל שחרור ל-main, מתוך 300 בחודש |
 
 ## text-trim never reaches the buttons (found 2026-12-04): done 2026-12-05
 `extendTailwindMerge` with a `text-trim` class group in `src/lib/utils.ts`, after before/after approval.
