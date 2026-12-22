@@ -29,8 +29,9 @@ Visual values come from `design/tokens.md`. Data comes from `specs/content-contr
 | 17 | [Terms of use (תקנון)](17-terms.md) | Draft |
 | 18 | [Review submission](18-review-submission.md) | Draft |
 | 19 | [Admin: review moderation](19-admin.md) | Deferred |
-| 20 | [Press and cases page (phase 2)](20-press-and-cases.md) | Future |
+| 20 | [Selected cases page](20-press-and-cases.md) | Draft (content waits on Yossi) |
 | 21 | [Not found (404)](21-not-found.md) | Draft |
+| 22 | [Practice-area pages](22-practice-area-pages.md) | Approved mockup, 2026-12-22 |
 | - | [Content contract](content-contract.md) | Draft |
 
 ## Dependencies (approved 2026-10-02, free tiers only)
