@@ -30,7 +30,7 @@ or a phone call started. The site is Hebrew-only and RTL from day one, and must 
 - Zod for the content contract and any external input
 - Vitest for unit tests, Playwright for visual/E2E checks
 - pnpm as package manager
-- Deploy: Netlify (free plan, commercial use allowed; Personal plan for 2026-11-29 to 2026-12-23), deploy preview per branch. Not Vercel: its free Hobby plan
+- Deploy: Netlify (free plan, commercial use allowed; back on Free since 2026-12-21 after a Personal month), deploy preview per branch. Not Vercel: its free Hobby plan
   forbids commercial use.
 - Cross-cutting from day one: Hebrew RTL, accessibility (IS 5568), fast mobile load
 
