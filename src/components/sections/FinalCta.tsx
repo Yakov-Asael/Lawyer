@@ -4,9 +4,9 @@ import { ContactButtons, Ruled, Seal, SectionHeading } from "@/components/shared
 
 /**
  * Final CTA (spec 12): one warm invitation to talk. The seal stamps down once when it comes into view
- * (SealStamp, CSS `seal-stamp`) and rests at -8deg under reduced motion.
+ * (SealStamp, CSS `seal-stamp`) and rests at -8deg under reduced motion. A practice-area page passes its WhatsApp topic.
  */
-export function FinalCta() {
+export function FinalCta({ topic }: { topic?: string } = {}) {
   const { finalCta } = site;
 
   return (
@@ -28,7 +28,7 @@ export function FinalCta() {
       />
       <Reveal delay={250} className="mt-[38px]">
         {/* One row on phones too: the WhatsApp label stays, the call is an icon. */}
-        <ContactButtons tone="dark" className="flex-nowrap justify-center" />
+        <ContactButtons tone="dark" topic={topic} className="flex-nowrap justify-center" />
       </Reveal>
     </section>
   );

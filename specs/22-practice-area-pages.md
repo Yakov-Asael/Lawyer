@@ -21,11 +21,10 @@ English, short, no city in the path (decided 2026-12-14). "בחדרה" goes in t
 
 ## Content (`content/practice-pages.ts`, validated in `content/schema.ts`)
 Per page, keyed by the area id:
-- `slug`, `metaTitle`, `metaDescription` (≤155 characters).
+- `path` (pinned per area to the routes table, `PRACTICE_PATHS`), `metaTitle`, `metaDescription` (≤155 characters).
 - `h1` as two parts: the area name and the city phrase (the second part is set in brass-deep).
 - `lead`: one or two sentences.
-- `services`: the page's list. Defaults to the area's `services` on the home page; a page may add items
-  (family adds "ייפוי כוח מתמשך").
+- `extraServices`: items listed after the area's `services` from the home page (family adds "ייפוי כוח מתמשך").
 - `pullQuote`: optional, one sentence in the office's voice.
 - `faq`: 3 to 5 items for this area. An answer still marked `[placeholder...]` is left out of production, as on the
   home page (spec 10).
@@ -43,7 +42,8 @@ list. A release to `main` never waits on an unapproved page.
 2. Hero, centered on the page: breadcrumbs (ראשי › תחומי עיסוק › area), H1, byline (portrait, name,
    "מטפל בכל תיק באופן אישי · 23 שנות ניסיון"), lead, the contact pair. A hairline closes the hero.
 3. Two columns under the hero: a side list of the five areas (current one marked, `aria-current="page"`, sticky),
-   and a reading column of about 72ch:
+   and a reading column of about 72ch. The side list (and the pills on phones) appears only once a second page is
+   published; until then the reading column takes the width:
    - "במה אפשר לעזור": the services list (brass dot, hairline rows).
    - The pull quote, between hairlines, when the page has one.
    - "איך זה עובד": the three process steps from `site.process`, numbered circles.
@@ -54,8 +54,8 @@ list. A release to `main` never waits on an unapproved page.
 
 ## Layout (<1000px)
 - Header: brand and the burger menu (spec 02), on a light ground.
-- Hero centered. The contact pair is two round icon buttons side by side, no labels (owner, 2026-12-15); the names
-  stay as `aria-label`.
+- Hero centered. Below 600px the contact pair is two round icon buttons side by side, no labels (owner, 2026-12-15);
+  the names stay as `aria-label`. From 600px it is the labelled pair.
 - No side list; the five areas follow the FAQ as pills.
 - The contact dock (spec 14) appears once the hero has scrolled away, as on the home page.
 
@@ -64,7 +64,7 @@ list. A release to `main` never waits on an unapproved page.
 - No scroll-driven signature moment on these pages: they are reading pages. Hover and focus states as everywhere.
 
 ## SEO
-- `metadata`: title `metaTitle`, description, canonical = the page path, Open Graph from the root layout.
+- `metadata`: title `metaTitle`, description, canonical = the page path, Open Graph = `baseOpenGraph` (share image) plus the page's title and URL.
 - JSON-LD: `BreadcrumbList`, `Service` (`serviceType` = the area, `provider` = `{ "@id": "<home>#office" }`,
   `areaServed` = the office city), and `FAQPage` built from exactly the FAQ items on the page.
 - Every approved page in `sitemap.xml` (priority 0.8, monthly).

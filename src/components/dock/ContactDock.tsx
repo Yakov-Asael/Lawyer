@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { site } from "@content/data";
 import { WhatsAppIcon } from "@/components/icons";
 import { ButtonLink } from "@/components/ui/button";
-import { telLink, waLink } from "@/lib/contact";
+import { telLink, waLink, waName } from "@/lib/contact";
 import { dockVisible, isTextEntry } from "@/lib/dock";
 import { onFrame } from "@/lib/motion";
 import { cn } from "@/lib/utils";
@@ -65,9 +65,10 @@ export function ContactDock() {
         visible ? "translate-y-0" : "translate-y-[110%]",
       )}
     >
-      <ButtonLink href={waLink()} variant="brass" className="h-[50px] min-w-0 px-3 text-[15px]">
+      {/* "צרו קשר" like every WhatsApp button; the icon names the channel (owner, 2026-12-15). */}
+      <ButtonLink href={waLink()} variant="brass" aria-label={waName(ui.whatsappCta)} className="h-[50px] min-w-0 px-3 text-[15px]">
         <WhatsAppIcon />
-        <span>{ui.whatsappShort}</span>
+        <span>{ui.whatsappCta}</span>
       </ButtonLink>
       <ButtonLink href={telLink()} variant="ghost" aria-label={callName} className="h-[50px] min-w-0 px-3 text-[15px]">
         <Phone strokeWidth={1.8} aria-hidden="true" />

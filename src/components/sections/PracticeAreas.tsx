@@ -1,4 +1,4 @@
-import { site, type PracticeArea } from "@content/data";
+import { practicePageFor, site, type PracticeArea } from "@content/data";
 import { WhatsAppIcon } from "@/components/icons";
 import { SectionHeading } from "@/components/shared";
 import { ButtonLink } from "@/components/ui/button";
@@ -27,6 +27,7 @@ const TONES: readonly Tone[] = [
 function CourtFile({ area, index }: { area: PracticeArea; index: number }) {
   const tone = TONES[index % TONES.length]!;
   const headingId = `area-${area.id}`;
+  const page = practicePageFor(area.id);
 
   return (
     <article
@@ -73,6 +74,17 @@ function CourtFile({ area, index }: { area: PracticeArea; index: number }) {
             <WhatsAppIcon />
             <span>{area.ctaLabel}</span>
           </ButtonLink>
+          {/* Only when this build publishes the area's page (spec 22). Its own line, so it fades like the others. */}
+          {page && (
+            <a
+              data-line
+              href={page.path}
+              className="ms-6 mt-[26px] inline-flex min-h-11 items-center align-middle font-bold underline decoration-1 underline-offset-[5px] transition-opacity hover:opacity-80"
+            >
+              {site.practicePage.pageLinkLabel}
+              <span className="sr-only">: {area.tabLabel}</span>
+            </a>
+          )}
         </div>
         <div>
           <ul>

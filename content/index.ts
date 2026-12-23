@@ -1,9 +1,11 @@
-import { isProductionBuild, site } from "./data";
+import { isProductionBuild, practicePages, publishedPracticePages, site } from "./data";
 import { accessibilityPage } from "./legal/accessibility";
+import { practicePagesContent } from "./practice-pages";
 import { privacyPage } from "./legal/privacy";
 import { termsPage } from "./legal/terms";
 import {
   LegalPage,
+  PracticePage,
   PLACEHOLDER_PATTERN,
   Site,
   type LegalSlug,
@@ -11,7 +13,16 @@ import {
 import { siteContent } from "./site";
 
 export * from "./schema";
-export { isPracticeAreaId, isProductionBuild, practiceArea, PRACTICE_AREA_IDS, site } from "./data";
+export {
+  isPracticeAreaId,
+  isProductionBuild,
+  practiceArea,
+  practicePageFor,
+  practicePages,
+  publishedPracticePages,
+  PRACTICE_AREA_IDS,
+  site,
+} from "./data";
 
 /**
  * Content paths whose placeholders do not block production because the UI drops the item instead:
@@ -37,6 +48,12 @@ Site.parse(siteContent);
 
 /** Legal pages (specs 16, 17), validated like the rest of the content. */
 export const legalPages: readonly LegalPage[] = [accessibilityPage, privacyPage, termsPage].map((page) => LegalPage.parse(page));
+
+/** Practice-area pages (spec 22): validated here; one page per area at most. */
+PracticePage.array()
+  .refine((pages) => new Set(pages.map((p) => p.id)).size === pages.length, "One practice page per area")
+  .refine((pages) => new Set(pages.map((p) => p.path)).size === pages.length, "Practice page paths must be unique")
+  .parse(practicePagesContent);
 
 /** The route of each legal page, from the paths the footer and accessibility menu already link to. */
 export const LEGAL_PATHS: Record<LegalSlug, string> = {
@@ -65,7 +82,13 @@ export function blockingPlaceholders(value: unknown): string[] {
 // Placeholders are fine in dev and previews; a production deploy must not ship them.
 // Netlify sets CONTEXT=production only for production deploys (deploy previews use "deploy-preview").
 if (isProductionBuild) {
-  const open = [...blockingPlaceholders(site), ...blockingPlaceholders({ legal: legalPages }), ...unapprovedLegalPages(legalPages)];
+  const open = [
+    ...blockingPlaceholders(site),
+    ...blockingPlaceholders({ legal: legalPages }),
+    ...unapprovedLegalPages(legalPages),
+    // Unapproved practice pages are simply not built; an approved one must not carry a placeholder.
+    ...publishedPracticePages(practicePages, true).flatMap((page) => blockingPlaceholders(page).map((p) => `${page.path}: ${p}`)),
+  ];
   if (open.length > 0) {
     throw new Error(`Content has unresolved placeholders:\n  ${open.join("\n  ")}`);
   }

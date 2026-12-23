@@ -52,3 +52,29 @@ export function officeJsonLd(office: Office, opts: { url: string; image: string;
 export function jsonLdScript(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
+
+/** BreadcrumbList for an inner page (spec 22): each crumb with its absolute URL, the last one the page itself. */
+export function breadcrumbJsonLd(crumbs: readonly { name: string; url: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((crumb, i) => ({ "@type": "ListItem", position: i + 1, name: crumb.name, item: crumb.url })),
+  };
+}
+
+/**
+ * A practice area as a Service (spec 22), provided by the office node on the home page (`<home>#office`), so Google
+ * ties the page to the same LegalService instead of a second, unlinked business.
+ */
+export function serviceJsonLd(opts: { name: string; description: string; url: string; homeUrl: string; city: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    serviceType: opts.name,
+    name: opts.name,
+    description: opts.description,
+    url: opts.url,
+    areaServed: { "@type": "City", name: opts.city },
+    provider: { "@id": `${opts.homeUrl}#office` },
+  };
+}

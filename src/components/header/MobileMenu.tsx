@@ -24,8 +24,19 @@ function setPageInert(menu: HTMLElement, inert: boolean) {
 
 const subscribeNoop = () => () => {};
 
+type MobileMenuProps = {
+  hasReviews: boolean;
+  /** Ground under the burger: the dark hero card (home) or a light inner page (spec 22). */
+  tone?: "dark" | "light";
+  /**
+   * On an inner page the section links lead to the home page ("/#areas"): a full navigation, not a smooth scroll.
+   * Off (home), a link closes the menu and then scrolls to its section.
+   */
+  linksToHome?: boolean;
+};
+
 /** Burger button + full-screen menu dialog for widths below 1000px (spec 02). */
-export function MobileMenu({ hasReviews }: { hasReviews: boolean }) {
+export function MobileMenu({ hasReviews, tone = "dark", linksToHome = false }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
   const mounted = useSyncExternalStore(subscribeNoop, () => true, () => false);
   const { stopScroll, startScroll, goToHash } = useMotion();
@@ -70,6 +81,7 @@ export function MobileMenu({ hasReviews }: { hasReviews: boolean }) {
   }, [open, close, stopScroll, startScroll, goToHash]);
 
   const onLink = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (linksToHome) return;
     e.preventDefault();
     pendingHash.current = href;
     close();
@@ -114,7 +126,7 @@ export function MobileMenu({ hasReviews }: { hasReviews: boolean }) {
           <li key={link.href}>
             <a
               ref={i === 0 ? firstLinkRef : undefined}
-              href={link.href}
+              href={linksToHome ? `/${link.href}` : link.href}
               onClick={(e) => onLink(e, link.href)}
               style={{ "--d": `${80 + i * 80}ms` } as CSSProperties}
               className={cn(
@@ -159,7 +171,10 @@ export function MobileMenu({ hasReviews }: { hasReviews: boolean }) {
         aria-label={site.ui.openMenu}
         aria-expanded={open}
         aria-controls={menuId}
-        className="grid size-12 place-content-center gap-1.5 rounded-full border border-line-dark bg-on-dark/8 text-on-dark nav:hidden"
+        className={cn(
+          "grid size-12 place-content-center gap-1.5 rounded-full border nav:hidden",
+          tone === "light" ? "border-bark bg-paper text-ink" : "border-line-dark bg-on-dark/8 text-on-dark",
+        )}
       >
         <i className="block h-[1.5px] w-[18px] rounded-sm bg-current" />
         <i className="ms-auto block h-[1.5px] w-3 rounded-sm bg-current" />

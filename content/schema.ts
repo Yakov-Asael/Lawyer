@@ -249,6 +249,18 @@ export const Site = z
       doneTitle: copy,
       doneBody: copy,
     }),
+    /** Copy shared by every practice-area page (spec 22). `{years}` and `{topic}` are filled in by the page. */
+    practicePage: z.object({
+      crumbsLabel: copy,
+      homeCrumb: copy,
+      areasCrumb: copy,
+      byline: copy,
+      servicesHeading: copy,
+      processHeading: copy,
+      faqHeading: copy,
+      areasLabel: copy,
+      pageLinkLabel: copy,
+    }),
     /** Search and sharing metadata (spec 16). */
     seo: z.object({
       description: copy.max(155),
@@ -302,6 +314,38 @@ export const LegalPage = z.object({
   sections: z.array(LegalSection).min(1),
 });
 
+/** The route of each area's page (spec 22): fixed here, so a page can never shadow another route. */
+export const PRACTICE_PATHS = {
+  family: "/family-law",
+  "real-estate": "/real-estate",
+  torts: "/torts",
+  civil: "/civil-law",
+  notary: "/notary",
+} as const satisfies Record<z.infer<typeof PracticeAreaId>, string>;
+
+/**
+ * One practice-area page (spec 22). `approved` stays false until Yossi signs off on the copy: an unapproved page is
+ * built on previews and left out of production (route, sitemap, links), so it never blocks a release.
+ */
+export const PracticePage = z
+  .object({
+    id: PracticeAreaId,
+    path: z.string(),
+    metaTitle: copy,
+    metaDescription: copy.max(155),
+    /** The H1 in two parts: the area, then the city phrase (set in brass-deep). */
+    h1: z.tuple([copy, copy]),
+    lead: copy,
+    /** Items this page lists beyond the area's services on the home page. */
+    extraServices: z.array(copy).optional(),
+    pullQuote: copy.optional(),
+    /** The area as it reads inside the FAQ heading ("שאלות נפוצות על {topic}"). */
+    faqTopic: copy,
+    faq: z.array(Faq).min(3).max(5),
+    approved: z.boolean(),
+  })
+  .refine((p) => p.path === PRACTICE_PATHS[p.id], { message: "path must match PRACTICE_PATHS for its area", path: ["path"] });
+
 export type Office = z.infer<typeof Office>;
 export type PracticeArea = z.infer<typeof PracticeArea>;
 export type PracticeAreaId = z.infer<typeof PracticeAreaId>;
@@ -315,3 +359,4 @@ export type LegalContact = z.infer<typeof LegalContact>;
 export type LegalSection = z.infer<typeof LegalSection>;
 export type LegalPage = z.infer<typeof LegalPage>;
 export type LegalSlug = LegalPage["slug"];
+export type PracticePage = z.infer<typeof PracticePage>;

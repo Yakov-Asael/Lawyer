@@ -12,7 +12,7 @@ type ContactButtonsProps = {
   topic?: string;
   /** WhatsApp button text. Defaults to the site-wide call to action. */
   label?: React.ReactNode;
-  /** Header use: the WhatsApp button shows only its icon, named by ui.whatsappShort. */
+  /** The WhatsApp button shows only its icon: named by ui.whatsappShort (headers), or by `label` + "בוואטסאפ" when given. */
   iconOnly?: boolean;
   size?: ButtonVariantProps["size"];
   className?: string;
@@ -34,7 +34,7 @@ export function ContactButtons({ tone, topic, label, iconOnly, size = "default",
           variant={dark ? "brass" : "ink"}
           shape="icon"
           size={size}
-          aria-label={site.ui.whatsappShort}
+          aria-label={typeof label === "string" ? waName(label) : site.ui.whatsappShort}
           title={site.ui.whatsappShort}
         >
           <WhatsAppIcon />

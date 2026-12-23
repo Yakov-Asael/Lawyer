@@ -32,7 +32,7 @@ test.describe("phones", () => {
   test("WhatsApp and call targets; tap targets at least 48px", async ({ page }) => {
     await page.goto("/");
     const dock = page.locator(DOCK);
-    const wa = dock.getByRole("link", { name: "וואטסאפ" });
+    const wa = dock.getByRole("link", { name: "צרו קשר בוואטסאפ" });
     const call = dock.getByRole("link", { name: "חיוג ל-052-252-1127" });
     expect(new URL((await wa.getAttribute("href"))!).searchParams.get("text")).toBe("שלום עו״ד שוקרון כהן, אשמח להתייעץ.");
     await expect(call).toHaveAttribute("href", "tel:+972522521127");

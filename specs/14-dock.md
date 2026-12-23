@@ -6,7 +6,7 @@ Keep the two conversion actions one tap away on phones, after the visitor has le
 ## Layout
 - <900px only. Fixed to the bottom, full width, `ink` at 94% with backdrop blur,
   padding `10px 12px` + bottom safe-area inset.
-- Two columns `1.3fr / 1fr`: "וואטסאפ" (`brass`) and "חיוג" (`ghost`), 50px high.
+- Two columns `1.3fr / 1fr`: "צרו קשר" (`brass`, named "צרו קשר בוואטסאפ"; owner, 2026-12-15: no WhatsApp button says "וואטסאפ", the icon names the channel) and "חיוג" (`ghost`), 50px high.
 
 ## Behavior
 - Hidden (translated below the screen) while the hero is in view; slides in once the hero's bottom passes 40% of the

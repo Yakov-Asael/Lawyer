@@ -381,6 +381,18 @@ export const siteContent = {
     doneBody: "ההמלצה התקבלה ותפורסם אחרי אישור המשרד.",
   },
 
+  practicePage: {
+    crumbsLabel: "פירורי לחם",
+    homeCrumb: "ראשי",
+    areasCrumb: "תחומי עיסוק",
+    byline: "מטפל בכל תיק באופן אישי · {years} שנות ניסיון",
+    servicesHeading: "במה אפשר לעזור",
+    processHeading: "איך זה עובד",
+    faqHeading: "שאלות נפוצות על {topic}",
+    areasLabel: "תחומי עיסוק",
+    pageLinkLabel: "לעמוד התחום",
+  },
+
   seo: {
     // From the approved prototype; the contract caps it at 155 characters.
     description: `${office.name}, ${office.title} ב${office.city}, ${office.yearsOfPractice} שנות ניסיון. דיני משפחה וירושה, מקרקעין ונדל״ן, נזיקין וביטוח, משפט אזרחי ומסחרי, גישור ושירותי נוטריון.`,
