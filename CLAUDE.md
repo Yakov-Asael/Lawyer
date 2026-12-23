@@ -118,6 +118,6 @@ and ask one focused question.
 
 ## Out of scope (v1)
 CRM/lead integrations, blog/articles, English version, online booking, a general CMS.
-Phase 2 (planned, not now): press and cases page (spec 20).
+In v1 since 2026-12-14: practice-area pages (spec 22) and the selected-cases page (spec 20; press items dropped).
 In v1: the review form (spec 18), emailed to the owner and published by hand. Deferred: the moderation panel (spec 19).
 If asked, acknowledge they're planned for a later version and don't implement them now.
