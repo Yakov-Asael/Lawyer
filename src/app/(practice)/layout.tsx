@@ -1,11 +1,11 @@
-import { PracticeHeader } from "@/components/practice/PracticeHeader";
+import { Header } from "@/components/header/Header";
 
-/** Practice-area pages (spec 22): light header, no intro curtain. */
+/** Practice-area pages (spec 22): header over the dark hero card, no intro curtain. */
 export default function PracticeLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <>
-      <PracticeHeader />
-      <main id="content" tabIndex={-1} className="page-frame pt-0">
+      <Header innerPage />
+      <main id="content" tabIndex={-1} className="page-frame">
         {children}
       </main>
     </>

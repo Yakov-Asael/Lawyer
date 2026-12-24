@@ -387,7 +387,6 @@ export const siteContent = {
     areasCrumb: "תחומי עיסוק",
     byline: "מטפל בכל תיק באופן אישי · {years} שנות ניסיון",
     servicesHeading: "במה אפשר לעזור",
-    processHeading: "איך זה עובד",
     faqHeading: "שאלות נפוצות על {topic}",
     areasLabel: "תחומי עיסוק",
     pageLinkLabel: "לעמוד התחום",

@@ -43,3 +43,35 @@ test("home page links to the published page", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator('#areas a[href="/family-law"]')).toHaveCount(1);
 });
+
+test("services: a card per service, each with its icon; the home process section is reused", async ({ page }) => {
+  await page.goto("/family-law");
+  const cards = page.locator("section[aria-labelledby=services-title] li");
+  await expect(cards).toHaveCount(8);
+  await expect(cards.locator("svg.icon-draw")).toHaveCount(8);
+  await expect(page.getByRole("heading", { name: "שלושה צעדים, והראשון לוקח דקה." })).toBeVisible();
+});
+
+test.describe("reduced motion", () => {
+  test.use({ reducedMotion: "reduce" });
+  test("service icons are drawn and still", async ({ page }) => {
+    await page.goto("/family-law");
+    const offset = await page
+      .locator("svg.icon-draw")
+      .first()
+      .evaluate((svg) => getComputedStyle(svg.firstElementChild!).strokeDashoffset);
+    expect(parseFloat(offset)).toBe(0);
+  });
+});
+
+test("with motion, each icon stroke draws in and ends fully drawn", async ({ page }) => {
+  await page.goto("/family-law");
+  const first = page.locator("svg.icon-draw").first();
+  await first.scrollIntoViewIfNeeded();
+  await expect(first.locator("[pathLength='1']").first()).toBeAttached();
+  await expect
+    .poll(() => first.evaluate((svg) => parseFloat(getComputedStyle(svg.querySelector("[pathLength]")!).strokeDashoffset)), {
+      timeout: 4000,
+    })
+    .toBe(0);
+});
