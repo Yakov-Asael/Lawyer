@@ -256,7 +256,6 @@ export const Site = z
       areasCrumb: copy,
       byline: copy,
       servicesHeading: copy,
-      processHeading: copy,
       faqHeading: copy,
       areasLabel: copy,
       pageLinkLabel: copy,
@@ -323,6 +322,26 @@ export const PRACTICE_PATHS = {
   notary: "/notary",
 } as const satisfies Record<z.infer<typeof PracticeAreaId>, string>;
 
+/** Icons a practice-page service can show (spec 22); the component maps each key to a lucide icon. */
+export const ServiceIcon = z.enum([
+  "scale",
+  "users",
+  "scroll",
+  "stamp",
+  "baby",
+  "handshake",
+  "heart-handshake",
+  "shield-check",
+  "home",
+  "file-text",
+  "car",
+  "briefcase",
+  "pen",
+]);
+
+/** A service card on a practice page: the name, its icon, and one line on desktop. */
+export const PracticeService = z.object({ name: copy, icon: ServiceIcon, detail: copy.optional() });
+
 /**
  * One practice-area page (spec 22). `approved` stays false until Yossi signs off on the copy: an unapproved page is
  * built on previews and left out of production (route, sitemap, links), so it never blocks a release.
@@ -336,8 +355,8 @@ export const PracticePage = z
     /** The H1 in two parts: the area, then the city phrase (set in brass-deep). */
     h1: z.tuple([copy, copy]),
     lead: copy,
-    /** Items this page lists beyond the area's services on the home page. */
-    extraServices: z.array(copy).optional(),
+    /** The service cards, in order (spec 22). Every service of the area on the home page must be among them. */
+    services: z.array(PracticeService).min(3).max(12),
     pullQuote: copy.optional(),
     /** The area as it reads inside the FAQ heading ("שאלות נפוצות על {topic}"). */
     faqTopic: copy,
@@ -360,3 +379,5 @@ export type LegalSection = z.infer<typeof LegalSection>;
 export type LegalPage = z.infer<typeof LegalPage>;
 export type LegalSlug = LegalPage["slug"];
 export type PracticePage = z.infer<typeof PracticePage>;
+export type PracticeService = z.infer<typeof PracticeService>;
+export type ServiceIcon = z.infer<typeof ServiceIcon>;

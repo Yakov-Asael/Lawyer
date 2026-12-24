@@ -26,8 +26,6 @@ const subscribeNoop = () => () => {};
 
 type MobileMenuProps = {
   hasReviews: boolean;
-  /** Ground under the burger: the dark hero card (home) or a light inner page (spec 22). */
-  tone?: "dark" | "light";
   /**
    * On an inner page the section links lead to the home page ("/#areas"): a full navigation, not a smooth scroll.
    * Off (home), a link closes the menu and then scrolls to its section.
@@ -36,7 +34,7 @@ type MobileMenuProps = {
 };
 
 /** Burger button + full-screen menu dialog for widths below 1000px (spec 02). */
-export function MobileMenu({ hasReviews, tone = "dark", linksToHome = false }: MobileMenuProps) {
+export function MobileMenu({ hasReviews, linksToHome = false }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
   const mounted = useSyncExternalStore(subscribeNoop, () => true, () => false);
   const { stopScroll, startScroll, goToHash } = useMotion();
@@ -171,10 +169,7 @@ export function MobileMenu({ hasReviews, tone = "dark", linksToHome = false }: M
         aria-label={site.ui.openMenu}
         aria-expanded={open}
         aria-controls={menuId}
-        className={cn(
-          "grid size-12 place-content-center gap-1.5 rounded-full border nav:hidden",
-          tone === "light" ? "border-bark bg-paper text-ink" : "border-line-dark bg-on-dark/8 text-on-dark",
-        )}
+        className="grid size-12 place-content-center gap-1.5 rounded-full border border-line-dark bg-on-dark/8 text-on-dark nav:hidden"
       >
         <i className="block h-[1.5px] w-[18px] rounded-sm bg-current" />
         <i className="ms-auto block h-[1.5px] w-3 rounded-sm bg-current" />

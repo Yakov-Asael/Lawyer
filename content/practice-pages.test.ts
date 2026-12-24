@@ -24,3 +24,12 @@ describe("practice pages (spec 22)", () => {
     expect(() => PracticePage.parse({ ...draft, metaDescription: "א".repeat(156) })).toThrow();
   });
 });
+
+describe("practice page services", () => {
+  it("cover every service of the area on the home page", () => {
+    for (const page of practicePages) {
+      const names = page.services.map((s) => s.name);
+      for (const service of site.practiceAreas.find((a) => a.id === page.id)!.services) expect(names).toContain(service);
+    }
+  });
+});

@@ -24,7 +24,7 @@ Per page, keyed by the area id:
 - `path` (pinned per area to the routes table, `PRACTICE_PATHS`), `metaTitle`, `metaDescription` (≤155 characters).
 - `h1` as two parts: the area name and the city phrase (the second part is set in brass-deep).
 - `lead`: one or two sentences.
-- `extraServices`: items listed after the area's `services` from the home page (family adds "ייפוי כוח מתמשך").
+- `services`: the cards, each `{ name, icon, detail? }`. They must include every service of the area on the home page (family adds "ייפוי כוח מתמשך"). Detail lines are drafts until Yossi approves.
 - `pullQuote`: optional, one sentence in the office's voice.
 - `faq`: 3 to 5 items for this area. An answer still marked `[placeholder...]` is left out of production, as on the
   home page (spec 10).
@@ -37,27 +37,23 @@ the process steps and the WhatsApp topic come from the existing content; nothing
 read it, and is left out of a production build: no route, no sitemap entry, no link from the home page or the side
 list. A release to `main` never waits on an unapproved page.
 
-## Layout (≥1000px)
-1. Light header: brand (ink), the home navigation (links go to `/#…`), the WhatsApp and call pair.
-2. Hero, centered on the page: breadcrumbs (ראשי › תחומי עיסוק › area), H1, byline (portrait, name,
-   "מטפל בכל תיק באופן אישי · 23 שנות ניסיון"), lead, the contact pair. A hairline closes the hero.
-3. Two columns under the hero: a side list of the five areas (current one marked, `aria-current="page"`, sticky),
-   and a reading column of about 72ch. The side list (and the pills on phones) appears only once a second page is
-   published; until then the reading column takes the width:
-   - "במה אפשר לעזור": the services list (brass dot, hairline rows).
-   - The pull quote, between hairlines, when the page has one.
-   - "איך זה עובד": the three process steps from `site.process`, numbered circles.
-   - "פסקי דין ב…": up to 3 case cards of this area with "לכל פסקי הדין". Rendered only when the area has approved
-     cases (spec 20); until then the section is absent, not empty.
-   - "שאלות נפוצות על …": native `<details>`, the first one open.
-4. The final CTA card (spec 12), then the footer.
-
-## Layout (<1000px)
-- Header: brand and the burger menu (spec 02), on a light ground.
-- Hero centered. Below 600px the contact pair is two round icon buttons side by side, no labels (owner, 2026-12-15);
-  the names stay as `aria-label`. From 600px it is the labelled pair.
-- No side list; the five areas follow the FAQ as pills.
-- The contact dock (spec 14) appears once the hero has scrolled away, as on the home page.
+## Layout (round 4, version A, approved 2026-12-24: `design/prototype/practice-page.html`)
+Replaces the editorial round (variant C) after Yakov reviewed it live: too much empty space, a long list, a long column.
+1. **Hero card**, dark and ruled like the home hero: the header sits over its top (brand, the home navigation to
+   `/#…`, the contact pair; the burger below 1000px). Text at the reading start: breadcrumbs, the eyebrow
+   "תחומי עיסוק", H1 ("בחדרה" in brass), lead, the contact pair (brass + ghost; below 600px two round icons side by
+   side, named by `aria-label`), and one small line "**עו״ד יוסי שוקרון כהן** · מטפל בכל תיק באופן אישי · 23 שנות
+   ניסיון". No portrait: the seal mark rests in the end-bottom corner at 25%.
+2. **"במה אפשר לעזור"**: a grid of service cards, four a row from 900px, two below. A card: icon tile (lucide,
+   brass-deep on a brass tint), the name, and from 600px one detail line. The icon draws itself as the card is
+   revealed and turns slightly on hover (CSS only); with motion off it is drawn and still.
+3. The pull quote, at the start with a brass rule.
+4. **"איך זה עובד"**: the home page's process section (spec 07), reused as is.
+   Related cases ("פסקי דין ב…", up to 3 cards and "לכל פסקי הדין") come before the FAQ once the area has approved
+   cases (spec 20); until then the block is absent. Its design follows the `/cases` cards.
+5. FAQ (native `<details>`, the first open), then the published area pages as pills, the current one marked (once there are two or more), the
+   final CTA (spec 12, with the area's WhatsApp topic) and the footer.
+6. The phone dock (spec 14) appears once the hero card has scrolled away.
 
 ## Behavior and motion
 - WhatsApp opens with the area's topic (`waLink(area.whatsappTopic)`), here and in the final CTA.

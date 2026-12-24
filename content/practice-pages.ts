@@ -15,8 +15,18 @@ export const practicePagesContent = [
       "עו״ד יוסי שוקרון כהן, עורך דין ונוטריון בחדרה: גירושין וחלוקת רכוש, צוואות וירושות, הסכמי ממון וייפוי כוח מתמשך, בטיפול אישי.",
     h1: ["דיני משפחה וירושה", "בחדרה"],
     lead: "כשהמשפחה משתנה, ההחלטות של היום נשארות לשנים. גירושין, ירושות, הסכמי ממון וייפוי כוח מתמשך.",
-    // Moved here from notary: an enduring power of attorney is not a notary service (Yossi, 2026-11-24).
-    extraServices: ["ייפוי כוח מתמשך"],
+    // The home page's seven, plus the enduring power of attorney (moved from notary, Yossi 2026-11-24).
+    // The detail lines are a draft for Yossi (2026-12-24).
+    services: [
+      { name: "גירושין וחלוקת רכוש", icon: "scale", detail: "הסכם גירושין, איזון משאבים ופירוק שיתוף" },
+      { name: "מחלוקות בין בני משפחה", icon: "users", detail: "משא ומתן, גישור, וכשצריך גם בית המשפט" },
+      { name: "צוואות, ירושות ועיזבונות", icon: "scroll", detail: "עריכת צוואה וליווי בחלוקת עיזבון" },
+      { name: "צווי ירושה", icon: "stamp", detail: "הגשה לרשם הירושות וטיפול בהתנגדויות" },
+      { name: "צווי הורות פסיקתיים", icon: "baby", detail: "הכרה משפטית בהורות" },
+      { name: "הסכמי ממון", icon: "handshake", detail: "לפני הנישואין או במהלכם" },
+      { name: "ידועים בציבור", icon: "heart-handshake", detail: "הסכם חיים משותפים וזכויות" },
+      { name: "ייפוי כוח מתמשך", icon: "shield-check", detail: "מי יחליט בשבילכם, אם יום אחד לא תוכלו" },
+    ],
     // Yossi's own words, from the About section.
     pullQuote: "לא בכל מחלוקת חייבים להגיע לבית המשפט. לעיתים הדרך הנכונה היא פתרון מוסכם, במשא ומתן או בגישור.",
     faqTopic: "דיני משפחה",

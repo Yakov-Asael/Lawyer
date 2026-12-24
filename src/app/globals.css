@@ -842,3 +842,34 @@ html.motion .sheet-panel {
 [data-line]:focus-within {
   opacity: 1 !important;
 }
+
+/* Practice-page service icons (spec 22): each stroke draws in once its card is revealed; a small turn on hover. Only
+   shapes with pathLength="1" (set by DrawIcon after hydration) are hidden first, so without motion (reduced motion,
+   "stop animations") or before hydration the icon is simply drawn. If hydration stalls, the failsafe draws it. */
+.motion .icon-draw [pathLength] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.motion .reveal[data-in] .icon-draw [pathLength] {
+  animation: icon-draw 1.2s var(--ease-out) forwards;
+  animation-delay: calc(var(--d, 0ms) + 200ms);
+}
+.motion .group:hover .icon-draw {
+  animation: icon-turn 0.6s var(--ease-out);
+}
+html.motion:not(.motion-ready) .icon-draw [pathLength] {
+  animation: icon-draw 0s 3s forwards;
+}
+@keyframes icon-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes icon-turn {
+  30% {
+    rotate: -8deg;
+  }
+  60% {
+    rotate: 6deg;
+  }
+}
